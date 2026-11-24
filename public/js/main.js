@@ -5,6 +5,9 @@
    3. Image fallback (show placeholder if a photo is missing)
    ===================================================== */
 
+// Footer (year + Facebook links) – loaded on every page that uses main.js
+import './footer.js';
+
 const header = document.querySelector('.site-header');
 const toggle = document.querySelector('.nav-toggle');
 const menu = document.getElementById('primary-menu');
