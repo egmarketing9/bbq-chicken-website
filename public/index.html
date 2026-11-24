@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BB.Q Chicken East Malaysia | Korean Fried Chicken</title>
+  <meta name="description" content="Discover the irresistible flavors of BB.Q Chicken East Malaysia. Experience the taste of Korean fried chicken.">
+
+  <!-- Tell CSS that JavaScript is available (used for the mobile menu) -->
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!-- Google Fonts: Poppins (headings) and Noto Sans (body), with font-display: swap -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600&family=Poppins:wght@600;700&display=swap">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Skip link: hidden until focused with the keyboard -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ========== HEADER / NAVBAR ========== -->
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Main">
+
+      <!-- Logo: no official logo file yet, so a text placeholder is shown -->
+      <a class="brand" href="index.html" aria-label="BB.Q Chicken East Malaysia – Home">
+        <span class="brand__name">BB.Q Chicken East Malaysia</span>
+        <span class="brand__placeholder" aria-hidden="true">[PLACEHOLDER: official logo]</span>
+      </a>
+
+      <!-- Hamburger button (shown below 900px) -->
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-menu">
+        <span class="nav-toggle__bar" aria-hidden="true"></span>
+        <span class="nav-toggle__bar" aria-hidden="true"></span>
+        <span class="nav-toggle__bar" aria-hidden="true"></span>
+      </button>
+
+      <ul class="nav-menu" id="primary-menu">
+        <li><a class="nav-link" href="index.html" aria-current="page">Home</a></li>
+        <li><a class="nav-link" href="about.html">About Us</a></li>
+        <li><a class="nav-link" href="menu.html">Our Menu</a></li>
+        <li><a class="nav-link" href="promotions.html">Promotions</a></li>
+        <li><a class="nav-link" href="outlets.html">Our Outlets</a></li>
+        <li><a class="nav-link" href="contact.html">Contact Us</a></li>
+      </ul>
+
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ========== HERO ========== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__content container">
+        <h1 class="hero__title" id="hero-title">Experience the Taste of Korean Fried Chicken</h1>
+        <p class="hero__subtitle">Discover the irresistible flavors of BB.Q Chicken East Malaysia.</p>
+        <a class="btn btn--primary" href="menu.html">Explore Our Menu</a>
+      </div>
+
+      <!-- Visible reminder that the background is temporary -->
+      <span class="placeholder-tag" aria-hidden="true">[PLACEHOLDER: hero image]</span>
+    </section>
+
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

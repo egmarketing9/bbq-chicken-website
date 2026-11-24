@@ -1,0 +1,465 @@
+/* =====================================================
+   BB.Q Chicken East Malaysia – Main stylesheet
+   Mobile-first: base styles are for phones, then
+   @media (min-width: ...) rules adjust for larger screens.
+   ===================================================== */
+
+
+/* =====================================================
+   1. VARIABLES (brand colours, fonts, sizes)
+   ===================================================== */
+:root {
+  /* Brand colours */
+  --color-red: #D71920;
+  --color-red-dark: #B3141A;   /* hover state for red buttons */
+  --color-black: #111111;
+  --color-white: #FFFFFF;
+  --color-gray-light: #F5F5F5;
+  --color-gray-border: #E5E5E5;
+
+  /* Fonts */
+  --font-heading: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-body: "Noto Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+  /* Layout */
+  --container-max: 1200px;
+  --gutter: 1rem;              /* 16px side spacing on phones */
+  --header-height: 4.5rem;
+
+  /* Effects */
+  --radius: 999px;             /* fully rounded buttons */
+  --shadow-header: 0 2px 12px rgba(0, 0, 0, 0.08);
+  --transition: 0.2s ease;
+}
+
+
+/* =====================================================
+   2. RESET (remove browser defaults)
+   ===================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+img,
+picture,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+
+/* =====================================================
+   3. TYPOGRAPHY
+   ===================================================== */
+body {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-black);
+  background-color: var(--color-white);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+
+/* =====================================================
+   4. LAYOUT HELPERS
+   ===================================================== */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+@media (min-width: 900px) {
+  :root {
+    --gutter: 1.5rem;
+  }
+}
+
+
+/* =====================================================
+   5. ACCESSIBILITY (skip link, keyboard focus)
+   ===================================================== */
+
+/* Skip link: off-screen until a keyboard user tabs to it */
+.skip-link {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 1000;
+  padding: 0.75rem 1rem;
+  background: var(--color-black);
+  color: var(--color-white);
+  font-weight: 600;
+  border-radius: 4px;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* Clear focus outline for keyboard users */
+:focus-visible {
+  outline: 3px solid var(--color-red);
+  outline-offset: 3px;
+}
+
+/* The skip link moves focus to <main>; no outline needed there */
+main:focus {
+  outline: none;
+}
+
+/* Stop the sticky header from covering the top of a section after jumping to it */
+main,
+section {
+  scroll-margin-top: var(--header-height);
+}
+
+
+/* =====================================================
+   6. NAVBAR
+   ===================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--color-white);
+  transition: box-shadow var(--transition);
+}
+
+/* Added by main.js when the page is scrolled */
+.site-header.is-scrolled {
+  box-shadow: var(--shadow-header);
+}
+
+.navbar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--header-height);
+}
+
+/* --- Logo / brand (text placeholder until the official logo is supplied) --- */
+.brand {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.brand__name {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--color-black);
+}
+
+.brand__placeholder {
+  font-size: 0.6875rem;
+  color: var(--color-red);
+}
+
+/* --- Hamburger button (phones and tablets) --- */
+.nav-toggle {
+  display: none; /* only shown when JavaScript is available (see below) */
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  border-radius: 6px;
+}
+
+.js .nav-toggle {
+  display: flex;
+}
+
+.nav-toggle__bar {
+  display: block;
+  width: 100%;
+  height: 3px;
+  background: var(--color-black);
+  border-radius: 2px;
+  transition: transform var(--transition), opacity var(--transition);
+}
+
+/* Turn the three bars into an "X" when the menu is open */
+.nav-toggle[aria-expanded="true"] .nav-toggle__bar:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle__bar:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle__bar:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+/* --- Menu links: mobile layout (default) --- */
+.nav-menu {
+  display: none; /* without JavaScript the links show in a simple list (below) */
+}
+
+/* No JavaScript: show the links stacked under the logo */
+html:not(.js) .navbar {
+  flex-wrap: wrap;
+}
+
+html:not(.js) .nav-menu {
+  display: block;
+  width: 100%;
+  padding-bottom: 0.5rem;
+}
+
+/* With JavaScript: drop-down panel, hidden until the hamburger is pressed */
+.js .nav-menu {
+  display: block;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: var(--color-white);
+  border-top: 1px solid var(--color-gray-border);
+  box-shadow: var(--shadow-header);
+  padding: 0.5rem var(--gutter) 1rem;
+
+  /* hidden state (visibility also removes links from keyboard tab order) */
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity var(--transition), transform var(--transition), visibility 0s linear 0.2s;
+}
+
+.js .nav-menu.is-open {
+  visibility: visible;
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity var(--transition), transform var(--transition), visibility 0s;
+}
+
+.nav-link {
+  display: block;
+  padding: 0.75rem 0;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--color-black);
+  border-bottom: 1px solid var(--color-gray-light);
+  transition: color var(--transition);
+}
+
+.nav-menu li:last-child .nav-link {
+  border-bottom: none;
+}
+
+.nav-link:hover {
+  color: var(--color-red);
+}
+
+/* Active page link */
+.nav-link[aria-current="page"] {
+  color: var(--color-red);
+}
+
+/* --- Menu links: desktop layout (900px and wider) --- */
+@media (min-width: 900px) {
+  .brand__name {
+    font-size: 1.125rem;
+  }
+
+  .js .nav-toggle {
+    display: none;
+  }
+
+  .nav-menu,
+  html:not(.js) .nav-menu,
+  .js .nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    position: static;
+    width: auto;
+    padding: 0;
+    background: none;
+    border: none;
+    box-shadow: none;
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  html:not(.js) .navbar {
+    flex-wrap: nowrap;
+  }
+
+  .nav-link {
+    padding: 0.5rem 0;
+    font-size: 0.9375rem;
+    border-bottom: 2px solid transparent;
+  }
+
+  .nav-menu li:last-child .nav-link {
+    border-bottom: 2px solid transparent;
+  }
+
+  /* Red underline under the active page */
+  .nav-link[aria-current="page"],
+  .nav-menu li:last-child .nav-link[aria-current="page"] {
+    border-bottom-color: var(--color-red);
+  }
+}
+
+
+/* =====================================================
+   7. HERO
+   ===================================================== */
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 65vh;
+  padding-block: 4rem;
+  color: var(--color-white);
+  text-align: center;
+  overflow: hidden;
+
+  /* PLACEHOLDER background: dark gradient until the hero photo is supplied.
+     When public/images/hero/hero.jpg exists, replace this line with:
+     background: var(--color-black) url("../images/hero/hero.jpg") center / cover no-repeat; */
+  background: linear-gradient(135deg, #2B2B2B 0%, var(--color-black) 55%, #3A0D10 100%);
+}
+
+/* Dark overlay so the white text is always readable */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.hero__content {
+  position: relative; /* sits above the overlay */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.hero__title {
+  max-width: 18ch;
+  font-size: clamp(2rem, 5vw + 1rem, 3.75rem);
+}
+
+.hero__subtitle {
+  max-width: 40ch;
+  font-size: clamp(1rem, 1vw + 0.85rem, 1.375rem);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Small label reminding us the background is temporary */
+.placeholder-tag {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+@media (min-width: 900px) {
+  .hero {
+    min-height: 85vh;
+  }
+}
+
+
+/* =====================================================
+   8. BUTTONS
+   ===================================================== */
+.btn {
+  display: inline-block;
+  padding: 0.875rem 2rem;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 1rem;
+  border-radius: var(--radius);
+  transition: background-color var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+
+.btn--primary {
+  background: var(--color-red);
+  color: var(--color-white);
+}
+
+.btn--primary:hover {
+  background: var(--color-red-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(215, 25, 32, 0.4);
+}
+
+/* White focus ring stands out on the dark hero */
+.hero .btn:focus-visible {
+  outline: 3px solid var(--color-white);
+  outline-offset: 4px;
+}
+
+
+/* =====================================================
+   9. REDUCED MOTION
+   Turn off animations for people who prefer less motion.
+   ===================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+
+  .btn--primary:hover {
+    transform: none;
+  }
+}
