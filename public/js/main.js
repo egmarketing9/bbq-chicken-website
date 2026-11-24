@@ -2,6 +2,7 @@
    BB.Q Chicken East Malaysia – Main script (ES module)
    1. Mobile hamburger menu
    2. Navbar shadow on scroll
+   3. Image fallback (show placeholder if a photo is missing)
    ===================================================== */
 
 const header = document.querySelector('.site-header');
@@ -64,3 +65,23 @@ if (header) {
   updateHeaderShadow(); // set the correct state on page load
   window.addEventListener('scroll', updateHeaderShadow, { passive: true });
 }
+
+
+/* ---------- 3. Image fallback ---------- */
+
+// If a photo inside an .img-frame can't load (e.g. the file doesn't exist yet),
+// add .is-missing to the frame. The CSS then hides the broken image
+// and shows the grey placeholder box underneath.
+function markImageMissing(img) {
+  img.closest('.img-frame')?.classList.add('is-missing');
+}
+
+document.querySelectorAll('.img-frame img').forEach((img) => {
+  if (img.complete && img.naturalWidth === 0) {
+    // Already failed before this script ran
+    markImageMissing(img);
+  } else {
+    // Not loaded yet (e.g. lazy-loaded further down the page)
+    img.addEventListener('error', () => markImageMissing(img), { once: true });
+  }
+});

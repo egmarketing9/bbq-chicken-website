@@ -445,7 +445,222 @@ html:not(.js) .nav-menu {
 
 
 /* =====================================================
-   9. REDUCED MOTION
+   9. SHARED SECTION STYLES (spacing, headings, notes)
+   ===================================================== */
+.section {
+  padding-block: 4rem;
+}
+
+.section--gray {
+  background: var(--color-gray-light);
+}
+
+.section__header {
+  max-width: 40rem;
+  margin: 0 auto 2.5rem;
+  text-align: center;
+}
+
+.section__title {
+  font-size: clamp(1.75rem, 2.5vw + 1rem, 2.5rem);
+}
+
+/* Short red line under section headings */
+.section__title::after {
+  content: "";
+  display: block;
+  width: 3.5rem;
+  height: 4px;
+  margin-top: 0.75rem;
+  background: var(--color-red);
+  border-radius: 2px;
+}
+
+.section__header .section__title::after {
+  margin-inline: auto;
+}
+
+.section__intro {
+  margin-top: 1rem;
+  color: #444444;
+}
+
+.section__note {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 0.75rem;
+  margin-top: 0.5rem;
+}
+
+/* Marks text that still needs company approval */
+.to-confirm {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-red);
+}
+
+@media (min-width: 900px) {
+  .section {
+    padding-block: 5.5rem;
+  }
+
+  .section__header {
+    margin-bottom: 3rem;
+  }
+}
+
+
+/* =====================================================
+   10. IMAGE FRAMES AND PLACEHOLDERS
+   A grey box with a label. A real <img> inside the frame
+   covers it; if the photo is missing, main.js adds
+   .is-missing and the placeholder shows instead.
+   ===================================================== */
+.img-frame {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--color-gray-light);
+}
+
+.img-frame__label {
+  position: absolute;
+  inset: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  border: 2px dashed #C8C8C8;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  color: #666666;
+  text-align: center;
+}
+
+.img-frame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Photo file not found: hide the broken image */
+.img-frame.is-missing img {
+  display: none;
+}
+
+
+/* =====================================================
+   11. WELCOME
+   Phones: image above text. 900px+: image left, text right.
+   ===================================================== */
+.welcome__inner {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+}
+
+.welcome__media {
+  border-radius: 12px;
+}
+
+.welcome__text p {
+  margin-top: 1rem;
+  color: #333333;
+}
+
+.welcome__text .section__title {
+  margin-bottom: 0.5rem;
+}
+
+.welcome__btn {
+  margin-top: 1.75rem;
+}
+
+@media (min-width: 900px) {
+  .welcome__inner {
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+  }
+}
+
+
+/* =====================================================
+   12. BEST SELLERS (card grid)
+   1 column on phones, 2 from 600px, 3 from 900px.
+   ===================================================== */
+.card-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 600px) {
+  .card-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 900px) {
+  .card-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--color-white);
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+/* Subtle lift on hover, and when a keyboard user focuses the card's link */
+.card:hover,
+.card:focus-within {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+}
+
+.card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.25rem 1.25rem 1.5rem;
+}
+
+.card__title {
+  font-size: 1.125rem;
+}
+
+.card__text {
+  font-size: 0.9375rem;
+  color: #444444;
+}
+
+.card__link {
+  align-self: flex-start;
+  margin-top: auto;
+  padding-top: 0.5rem;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  color: var(--color-red);
+}
+
+.card__link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+
+/* =====================================================
+   13. REDUCED MOTION
    Turn off animations for people who prefer less motion.
    ===================================================== */
 @media (prefers-reduced-motion: reduce) {
@@ -459,7 +674,9 @@ html:not(.js) .nav-menu {
     scroll-behavior: auto !important;
   }
 
-  .btn--primary:hover {
+  .btn--primary:hover,
+  .card:hover,
+  .card:focus-within {
     transform: none;
   }
 }
