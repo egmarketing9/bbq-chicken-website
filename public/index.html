@@ -184,8 +184,57 @@
       </div>
     </section>
 
+    <!-- ========== PROMOTIONS ========== -->
+    <section class="section promotions" aria-labelledby="promotions-title">
+      <div class="container">
+
+        <header class="section__header">
+          <h2 class="section__title" id="promotions-title">Promotions</h2>
+          <p class="section__intro">Check here for our latest deals and special offers.</p>
+        </header>
+
+        <!-- Filled by js/promotions.js using data/promotions-data.js (max 3 on the homepage) -->
+        <div data-promotions data-limit="3">
+          <noscript>
+            <p class="empty-state">Please turn on JavaScript in your browser to see our current promotions.</p>
+          </noscript>
+        </div>
+
+        <!-- Hidden until there is at least one active promotion -->
+        <div class="section__actions" data-promotions-more hidden>
+          <a class="btn btn--primary" href="promotions.html">View Promotions</a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========== FIND OUR OUTLETS ========== -->
+    <section class="section section--gray outlets" aria-labelledby="outlets-title">
+      <div class="container">
+
+        <header class="section__header">
+          <h2 class="section__title" id="outlets-title">Find Our Outlets</h2>
+          <p class="section__intro">Visit us in Miri and Kota Kinabalu.</p>
+        </header>
+
+        <!-- Filled by js/outlets.js using data/outlets-data.js -->
+        <div data-outlets>
+          <noscript>
+            <p class="empty-state">Please turn on JavaScript in your browser to see our outlet details, or visit the Our Outlets page.</p>
+          </noscript>
+        </div>
+
+        <div class="section__actions">
+          <a class="btn btn--outline" href="outlets.html">View All Outlets</a>
+        </div>
+
+      </div>
+    </section>
+
   </main>
 
   <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/promotions.js"></script>
+  <script type="module" src="js/outlets.js"></script>
 </body>
 </html>
