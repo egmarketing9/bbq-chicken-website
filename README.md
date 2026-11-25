@@ -34,3 +34,12 @@ Home · About Us · Our Menu · Promotions · Our Outlets · Contact Us · Priva
 ## Content status
 All company information, menu items, outlet details and promotions are
 **placeholders** until confirmed by BB.Q Chicken East Malaysia.
+
+## Before launch checklist
+- [ ] Remove the `X-Robots-Tag: noindex, nofollow` header from `firebase.json`
+- [ ] Remove `noindex` from `public/privacy.html` once the policy is approved
+- [ ] Replace all `[PLACEHOLDER]` and `[TO CONFIRM]` content
+- [ ] Add the real logo, photos, social links and outlet details
+- [ ] Connect the contact form (Firestore)
+- [ ] Add the company as an Owner of the Firebase project
+- [ ] Connect the company domain
