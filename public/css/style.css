@@ -1040,7 +1040,90 @@ html:not(.js) .nav-menu {
 
 
 /* =====================================================
-   18. REDUCED MOTION
+   18. PAGE BANNER (reusable on every inner page)
+   A shorter version of the homepage hero, no button.
+   ~30vh on phones, ~40vh from 900px.
+   ===================================================== */
+.page-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 30vh;
+  padding-block: 3rem;
+  color: var(--color-white);
+  text-align: center;
+  overflow: hidden;
+
+  /* PLACEHOLDER background: dark gradient until banner photos are supplied.
+     To use a photo on one page, add a second class to that page's banner, e.g.
+     <section class="page-banner page-banner--outlets"> and in this file:
+     .page-banner--outlets { background: var(--color-black) url("../images/outlets/banner.jpg") center / cover no-repeat; } */
+  background: linear-gradient(135deg, #2B2B2B 0%, var(--color-black) 55%, #3A0D10 100%);
+}
+
+/* Dark overlay so the white text is always readable */
+.page-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.page-banner__content {
+  position: relative; /* sits above the overlay */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.page-banner__title {
+  font-size: clamp(2rem, 4vw + 1rem, 3rem);
+}
+
+.page-banner__subtitle {
+  max-width: 40ch;
+  font-size: clamp(1rem, 1vw + 0.85rem, 1.25rem);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+@media (min-width: 900px) {
+  .page-banner {
+    min-height: 40vh;
+  }
+}
+
+
+/* =====================================================
+   19. OUTLETS PAGE (outlets.html)
+   Outlets grouped by state. 1 card per row on phones,
+   2 per row from 600px (the homepage grid is unchanged).
+   ===================================================== */
+.outlets-group + .outlets-group {
+  margin-top: 3.5rem;
+}
+
+.outlets-group__title {
+  margin-bottom: 1.5rem;
+}
+
+@media (min-width: 600px) {
+  .outlets-group .outlet-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.outlets-page__note {
+  margin-top: 3rem;
+  font-size: 0.9375rem;
+  color: #444444;
+  text-align: center;
+}
+
+
+/* =====================================================
+   20. REDUCED MOTION
    Turn off animations for people who prefer less motion.
    ===================================================== */
 @media (prefers-reduced-motion: reduce) {

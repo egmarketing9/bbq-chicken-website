@@ -5,7 +5,8 @@
 
    HOW TO USE ON A PAGE
    Add a box with data-outlets; this script fills it:
-     <div data-outlets></div>
+     <div data-outlets></div>                      (all outlets)
+     <div data-outlets data-state="Sabah"></div>   (one state only)
    ===================================================== */
 
 import { outlets } from '../data/outlets-data.js';
@@ -25,6 +26,11 @@ export function getDirectionsUrl(outlet) {
   }
   const query = `BB.Q Chicken ${outlet.name} ${outlet.city}`;
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+}
+
+// Only the outlets in one state, e.g. getOutletsByState('Sabah')
+export function getOutletsByState(state, list = outlets) {
+  return list.filter((outlet) => outlet.state === state);
 }
 
 
@@ -106,5 +112,7 @@ export function renderOutlets(container, list = outlets) {
 /* ---------- Run automatically on any page with data-outlets ---------- */
 
 document.querySelectorAll('[data-outlets]').forEach((container) => {
-  renderOutlets(container);
+  // Optional data-state="..." shows only that state's outlets
+  const { state } = container.dataset;
+  renderOutlets(container, state ? getOutletsByState(state) : outlets);
 });
