@@ -9,6 +9,8 @@
    Add a box with data-promotions; this script fills it:
      <div data-promotions></div>                 (all active)
      <div data-promotions data-limit="3"></div>  (max 3)
+     <div data-promotions data-date-style="range"></div>
+       (cards say "Valid 1 Dec 2026 – 31 Dec 2026" instead of "Ends 31 Dec 2026")
    Optional: an element with data-promotions-more in the same
    <section> is shown only when there are active promotions.
    ===================================================== */
@@ -65,7 +67,7 @@ export function getActivePromotions(list = promotions, today = getTodayInMalaysi
 
 /* ---------- Building the HTML ---------- */
 
-function createPromotionCard(promo) {
+function createPromotionCard(promo, { dateStyle } = {}) {
   const card = document.createElement('li');
   card.className = 'card';
 
@@ -107,7 +109,9 @@ function createPromotionCard(promo) {
 
   const dates = document.createElement('p');
   dates.className = 'promo-card__dates';
-  dates.textContent = `Ends ${formatDate(promo.endDate)}`;
+  dates.textContent = dateStyle === 'range'
+    ? `Valid ${formatDate(promo.startDate)} – ${formatDate(promo.endDate)}`
+    : `Ends ${formatDate(promo.endDate)}`;
 
   body.append(title, description, dates);
   card.append(media, body);
@@ -125,7 +129,7 @@ function createEmptyState() {
 /* ---------- Rendering ---------- */
 
 // Fills the container and returns how many promotions are active
-export function renderPromotions(container, { limit } = {}) {
+export function renderPromotions(container, { limit, dateStyle } = {}) {
   const active = getActivePromotions();
   const shown = limit ? active.slice(0, limit) : active;
 
@@ -138,7 +142,7 @@ export function renderPromotions(container, { limit } = {}) {
 
   const list = document.createElement('ul');
   list.className = 'card-grid';
-  shown.forEach((promo) => list.append(createPromotionCard(promo)));
+  shown.forEach((promo) => list.append(createPromotionCard(promo, { dateStyle })));
   container.append(list);
 
   return active.length;
@@ -149,7 +153,8 @@ export function renderPromotions(container, { limit } = {}) {
 
 document.querySelectorAll('[data-promotions]').forEach((container) => {
   const limit = Number(container.dataset.limit) || undefined;
-  const activeCount = renderPromotions(container, { limit });
+  const dateStyle = container.dataset.dateStyle; // e.g. "range" on promotions.html
+  const activeCount = renderPromotions(container, { limit, dateStyle });
 
   // Show the "View Promotions" button only when there is something to see
   const moreButton = container.closest('section')?.querySelector('[data-promotions-more]');

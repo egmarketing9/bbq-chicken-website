@@ -1123,7 +1123,19 @@ html:not(.js) .nav-menu {
 
 
 /* =====================================================
-   20. REDUCED MOTION
+   20. PROMOTIONS PAGE (promotions.html)
+   Cards reuse .card-grid / .card; empty state reuses .empty-state.
+   ===================================================== */
+.promotions-page__note {
+  margin-top: 3rem;
+  font-size: 0.9375rem;
+  color: #444444;
+  text-align: center;
+}
+
+
+/* =====================================================
+   21. REDUCED MOTION
    Turn off animations for people who prefer less motion.
    ===================================================== */
 @media (prefers-reduced-motion: reduce) {
