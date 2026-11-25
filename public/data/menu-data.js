@@ -20,6 +20,9 @@
                   A number shows a price, e.g. 12.9 shows "RM 12.90".
                   Write numbers WITHOUT quotes or "RM".
    - bestSeller:  true shows a small "Best Seller" label, otherwise false
+                  (best sellers also appear on the homepage)
+   - bestSellerOrder: (best sellers only) position on the homepage,
+                  1 = first. Items without a number come last.
 
    HOW TO ADD A CATEGORY
    Add { id: 'your-id', label: 'Button Text' } to the categories
@@ -44,6 +47,7 @@ export const menuItems = [
     image: 'images/menu/golden-olive-chicken.jpg',
     price: null,
     bestSeller: true,
+    bestSellerOrder: 1,
   },
   {
     id: 'golden-fried-chicken',
@@ -62,6 +66,7 @@ export const menuItems = [
     image: 'images/menu/golden-fried-chicken-strips.jpg',
     price: null,
     bestSeller: true,
+    bestSellerOrder: 6,
   },
   {
     id: 'soy-garlic-chicken',
@@ -71,6 +76,7 @@ export const menuItems = [
     image: 'images/menu/soy-garlic-chicken.jpg',
     price: null,
     bestSeller: true,
+    bestSellerOrder: 2,
   },
   {
     id: 'cheesling-chicken',
@@ -80,6 +86,7 @@ export const menuItems = [
     image: 'images/menu/cheesling-chicken.jpg',
     price: null,
     bestSeller: true,
+    bestSellerOrder: 3,
   },
   {
     id: 'mala-hot-chicken',
@@ -89,6 +96,7 @@ export const menuItems = [
     image: 'images/menu/mala-hot-chicken.jpg',
     price: null,
     bestSeller: true,
+    bestSellerOrder: 4,
   },
   {
     id: 'red-spicy-chicken',
@@ -109,6 +117,7 @@ export const menuItems = [
     image: 'images/menu/korean-charbroiled-chicken.jpg',
     price: null,
     bestSeller: true,
+    bestSellerOrder: 5,
   },
   {
     id: 'jamaican-jerk-grilled-chicken',

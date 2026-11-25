@@ -79,11 +79,13 @@
           <span class="to-confirm">[TO CONFIRM: menu items and availability may vary by outlet]</span>
         </p>
 
-        <!-- Menu cards -->
-        <div data-menu-items>
-          <noscript>
-            <p class="empty-state">Please turn on JavaScript in your browser to see our menu.</p>
-          </noscript>
+        <!-- Menu cards (the outer box fades in on scroll; the inner box is filled by js/menu.js) -->
+        <div data-reveal>
+          <div data-menu-items>
+            <noscript>
+              <p class="empty-state">Please turn on JavaScript in your browser to see our menu.</p>
+            </noscript>
+          </div>
         </div>
 
         <!-- Tells screen-reader users how many items are shown after filtering -->
@@ -94,7 +96,7 @@
 
     <!-- ========== GET IN TOUCH ========== -->
     <section class="cta-band" aria-labelledby="contact-cta-title">
-      <div class="container cta-band__inner">
+      <div class="container cta-band__inner" data-reveal>
         <h2 class="section__title" id="contact-cta-title">Get in Touch</h2>
         <p class="cta-band__text">Have a question, feedback, or an event or business inquiry? We'd love to hear from you.</p>
         <a class="btn btn--white" href="contact.html">Contact Us</a>

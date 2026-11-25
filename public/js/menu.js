@@ -12,6 +12,11 @@
 
    LINKS TO A CATEGORY
    menu.html#grilled-chicken opens with that filter selected.
+
+   HOMEPAGE BEST SELLERS
+     <div data-best-sellers></div>
+   is filled with the items marked bestSeller: true,
+   in bestSellerOrder (no "Best Seller" label, with a "View Menu" link).
    ===================================================== */
 
 import { categories, menuItems } from '../data/menu-data.js';
@@ -28,9 +33,14 @@ export function getItemsByCategory(categoryId, list = menuItems) {
   return categoryId === ALL ? list : list.filter((item) => item.category === categoryId);
 }
 
-// Only items marked bestSeller: true
+// Only items marked bestSeller: true, sorted by bestSellerOrder (items without a number last)
 export function getBestSellers(list = menuItems) {
-  return list.filter((item) => item.bestSeller === true);
+  const order = (item) => (Number.isFinite(item.bestSellerOrder) ? item.bestSellerOrder : Infinity);
+  return list
+    .filter((item) => item.bestSeller === true)
+    .map((item, index) => ({ item, index }))
+    .sort((a, b) => order(a.item) - order(b.item) || a.index - b.index)
+    .map(({ item }) => item);
 }
 
 // True only for a real number (null or text means "don't show a price")
@@ -57,7 +67,9 @@ function getCategoryFromHash() {
 
 /* ---------- Building the HTML ---------- */
 
-export function createMenuCard(item) {
+// Options: showBadge (default true) shows the "Best Seller" label;
+// linkHref adds a "View Menu →" link to that address (used on the homepage)
+export function createMenuCard(item, { showBadge = true, linkHref = '' } = {}) {
   const card = document.createElement('li');
   card.className = 'card menu-card';
 
@@ -86,7 +98,7 @@ export function createMenuCard(item) {
   }
 
   // Small "Best Seller" label on the photo
-  if (item.bestSeller === true) {
+  if (showBadge && item.bestSeller === true) {
     const badge = document.createElement('span');
     badge.className = 'menu-card__badge';
     badge.textContent = 'Best Seller';
@@ -114,8 +126,29 @@ export function createMenuCard(item) {
     body.append(price);
   }
 
+  if (linkHref) {
+    const link = document.createElement('a');
+    link.className = 'card__link';
+    link.href = linkHref;
+    const arrow = document.createElement('span');
+    arrow.setAttribute('aria-hidden', 'true');
+    arrow.textContent = '→';
+    link.append('View Menu ', arrow);
+    body.append(link);
+  }
+
   card.append(media, body);
   return card;
+}
+
+// Homepage: fill a box with the best sellers (same look as the original homepage cards)
+export function renderBestSellers(container) {
+  const grid = document.createElement('ul');
+  grid.className = 'card-grid';
+  getBestSellers().forEach((item) => {
+    grid.append(createMenuCard(item, { showBadge: false, linkHref: 'menu.html' }));
+  });
+  container.replaceChildren(grid);
 }
 
 // Fill the cards box for one category (or "all"); returns how many items are shown
@@ -204,6 +237,13 @@ export function setUpMenu({ filtersEl, itemsEl, statusEl }) {
   // Follow links to another category on the same page (e.g. menu.html#sides)
   window.addEventListener('hashchange', () => select(getCategoryFromHash()));
 }
+
+
+/* ---------- Run automatically on the homepage (best sellers) ---------- */
+
+document.querySelectorAll('[data-best-sellers]').forEach((container) => {
+  renderBestSellers(container);
+});
 
 
 /* ---------- Run automatically on a page with a menu ---------- */

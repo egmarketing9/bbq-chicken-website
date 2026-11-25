@@ -726,6 +726,13 @@ html:not(.js) .nav-menu {
   border-radius: 12px;
 }
 
+/* Links inside a message box (e.g. "view our menu") look like links */
+.empty-state a {
+  font-weight: 600;
+  color: var(--color-red);
+  text-decoration: underline;
+}
+
 .promo-card__dates {
   margin-top: auto;
   padding-top: 0.5rem;
@@ -1751,7 +1758,79 @@ html:not(.js) .nav-menu {
 
 
 /* =====================================================
-   25. REDUCED MOTION
+   25. SCROLL REVEAL
+   Elements with data-reveal start 20px lower and invisible,
+   then fade in once (main.js adds .is-revealed).
+   Only active when main.js adds .reveal-ready to <html>,
+   so without JavaScript or with reduced motion, nothing is hidden.
+   ===================================================== */
+.reveal-ready [data-reveal] {
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal-ready [data-reveal]:not(.is-revealed) {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+/* Always show everything when printing */
+@media print {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+
+/* =====================================================
+   26. 404 PAGE (404.html)
+   ===================================================== */
+
+/* Shorter banner than the other pages */
+.page-banner--short {
+  min-height: 0;
+}
+
+.not-found__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  max-width: 40rem;
+  text-align: center;
+}
+
+.not-found__title {
+  font-size: clamp(1.5rem, 2vw + 1rem, 2.25rem);
+}
+
+.not-found__text {
+  color: #444444;
+}
+
+.not-found__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem 1.5rem;
+  margin-top: 1rem;
+}
+
+.not-found__link {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  color: var(--color-red);
+}
+
+.not-found__link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+
+/* =====================================================
+   27. REDUCED MOTION
    Turn off animations for people who prefer less motion.
    ===================================================== */
 @media (prefers-reduced-motion: reduce) {
@@ -1775,5 +1854,11 @@ html:not(.js) .nav-menu {
 
   .menu-items--fade {
     animation: none;
+  }
+
+  /* Scroll reveal: always visible (also if the setting changes after the page loaded) */
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

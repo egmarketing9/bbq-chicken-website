@@ -3,6 +3,7 @@
    1. Mobile hamburger menu
    2. Navbar shadow on scroll
    3. Image fallback (show placeholder if a photo is missing)
+   4. Scroll reveal (elements with data-reveal fade in once)
    ===================================================== */
 
 // Footer (year + Facebook links) – loaded on every page that uses main.js
@@ -88,3 +89,50 @@ document.querySelectorAll('.img-frame img').forEach((img) => {
     img.addEventListener('error', () => markImageMissing(img), { once: true });
   }
 });
+
+
+/* ---------- 4. Scroll reveal ---------- */
+
+// Elements with data-reveal fade in and slide up slightly the FIRST time they
+// scroll into view. Safety rules – content must never stay hidden:
+// - Nothing is hidden unless this code runs and adds .reveal-ready to <html>
+//   (so with JavaScript off, everything is visible).
+// - Skipped completely if the visitor prefers reduced motion, or the browser
+//   doesn't support IntersectionObserver.
+// - Elements already on screen when the page opens are shown immediately.
+// - Safety net: if the browser never reports back (e.g. page opened in a
+//   background tab), everything is shown after 2 seconds.
+const revealElements = document.querySelectorAll('[data-reveal]');
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if (revealElements.length > 0 && 'IntersectionObserver' in window && !prefersReducedMotion) {
+  let observerIsWorking = false;
+
+  const revealObserver = new IntersectionObserver((entries) => {
+    observerIsWorking = true; // the browser always reports once right after observe()
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-revealed');
+        revealObserver.unobserve(entry.target); // only once
+      }
+    });
+  }, { rootMargin: '0px 0px -40px 0px' });
+
+  revealElements.forEach((element) => {
+    if (element.getBoundingClientRect().top < window.innerHeight) {
+      element.classList.add('is-revealed'); // already visible: no animation
+    } else {
+      revealObserver.observe(element);
+    }
+  });
+
+  document.documentElement.classList.add('reveal-ready');
+
+  // Safety net: never leave content hidden
+  setTimeout(() => {
+    if (!observerIsWorking) {
+      revealElements.forEach((element) => element.classList.add('is-revealed'));
+      revealObserver.disconnect();
+    }
+  }, 2000);
+}
