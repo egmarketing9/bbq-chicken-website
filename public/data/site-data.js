@@ -36,3 +36,23 @@ export const socialLinks = {
     url: '[PLACEHOLDER: TikTok link]',
   },
 };
+
+
+/* =====================================================
+   CONTACT DETAILS (shown on contact.html)
+   -----------------------------------------------------
+   Replace each '[PLACEHOLDER: ...]' with the real, confirmed
+   detail. Keep the quotes ' ' around it.
+   - A real email address (e.g. 'hello@example.com') becomes
+     a tap-to-email link.
+   - A real phone number (e.g. '+60 88-123 456') becomes a
+     tap-to-call link.
+   - businessInquiries can be an email address or a phone number.
+   Note: the footer still shows its own placeholders for now.
+   ===================================================== */
+
+export const contactInfo = {
+  email: '[PLACEHOLDER: email address]',
+  phone: '[PLACEHOLDER: phone number]',
+  businessInquiries: '[PLACEHOLDER: business inquiries contact]',
+};
