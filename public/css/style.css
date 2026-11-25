@@ -734,6 +734,31 @@ html:not(.js) .nav-menu {
   color: var(--color-red);
 }
 
+/* Centre promotion cards when a row isn't full (e.g. only 1 or 2 promotions).
+   Applies only inside a promotions box (homepage + promotions.html), not Best Sellers.
+   Card widths match .card-grid: 1 per row, 2 from 600px, 3 from 900px. */
+[data-promotions] .card-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+[data-promotions] .card-grid > .card {
+  flex: 0 1 100%;
+}
+
+@media (min-width: 600px) {
+  [data-promotions] .card-grid > .card {
+    flex-basis: calc((100% - 1.5rem) / 2);      /* 2 cards + one 1.5rem gap */
+  }
+}
+
+@media (min-width: 900px) {
+  [data-promotions] .card-grid > .card {
+    flex-basis: calc((100% - 2 * 2rem) / 3);    /* 3 cards + two 2rem gaps */
+  }
+}
+
 
 /* =====================================================
    15. OUTLETS
@@ -1135,7 +1160,145 @@ html:not(.js) .nav-menu {
 
 
 /* =====================================================
-   21. REDUCED MOTION
+   21. ABOUT PAGE (about.html)
+   "Our Story" reuses the homepage Welcome layout (.welcome__*).
+   ===================================================== */
+
+/* --- Mission and Vision: stacked on phones, side by side from 600px --- */
+.mv-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  max-width: 60rem;
+  margin-inline: auto;
+}
+
+@media (min-width: 600px) {
+  .mv-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.info-card {
+  padding: 2rem 1.5rem;
+  background: var(--color-white);
+  border-top: 4px solid var(--color-red);
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.info-card__title {
+  margin-bottom: 0.75rem;
+  font-size: 1.25rem;
+}
+
+/* Text still waiting for the official wording */
+.info-card .is-placeholder {
+  font-style: italic;
+  color: #666666;
+}
+
+/* --- Our Values: 1 per row, 2 from 600px, 4 from 900px --- */
+.values-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 600px) {
+  .values-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 900px) {
+  .values-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.value-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  background: var(--color-gray-light);
+  border-radius: 12px;
+}
+
+/* Red line icon in a light red circle (decoration only) */
+.value-card__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  color: var(--color-red);
+  background: #FDECEC;
+  border-radius: 50%;
+}
+
+.value-card__icon svg {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.value-card__title {
+  font-size: 1.125rem;
+}
+
+.value-card__text {
+  font-size: 0.9375rem;
+  color: #444444;
+}
+
+.value-card__text .to-confirm {
+  display: block;
+  margin-top: 0.25rem;
+}
+
+/* --- Our Presence --- */
+.presence__text {
+  margin-top: 1rem;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: clamp(1.125rem, 1vw + 1rem, 1.375rem);
+}
+
+.presence .section__actions {
+  margin-top: 0;
+}
+
+/* --- Gallery: 2 per row on phones, 3 from 900px --- */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+}
+
+@media (min-width: 900px) {
+  .gallery-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+}
+
+.gallery-grid .img-frame {
+  border-radius: 8px;
+}
+
+/* Smaller placeholder label so it fits the smaller boxes on phones */
+.gallery-grid .img-frame__label {
+  inset: 0.5rem;
+  padding: 0.5rem;
+  font-size: 0.75rem;
+}
+
+
+/* =====================================================
+   22. REDUCED MOTION
    Turn off animations for people who prefer less motion.
    ===================================================== */
 @media (prefers-reduced-motion: reduce) {
