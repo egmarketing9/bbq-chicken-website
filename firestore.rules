@@ -1,0 +1,59 @@
+rules_version = '2';
+
+// BB.Q Chicken East Malaysia – Firestore security rules
+// Everything is DENIED unless a rule below allows it.
+// The website may only ADD contact messages to "inquiries".
+// Staff read the messages in the Firebase Console (the Console
+// is not limited by these rules).
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Contact form messages
+    match /inquiries/{inquiryId} {
+      // Anyone may send a message, but only if it passes every check below
+      allow create: if isValidInquiry(request.resource.data);
+
+      // Nobody may read, change or delete messages from the website
+      allow read, update, delete: if false;
+    }
+
+    // Any other collection: no access at all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ---------- Checks for one contact message ----------
+    function isValidInquiry(data) {
+      return
+        // Exactly these 8 fields – nothing missing, nothing extra
+        data.keys().hasOnly(['name', 'email', 'phone', 'inquiryType', 'outlet', 'message', 'consent', 'createdAt'])
+        && data.keys().hasAll(['name', 'email', 'phone', 'inquiryType', 'outlet', 'message', 'consent', 'createdAt'])
+
+        // Name: text, 2–100 characters
+        && data.name is string && data.name.size() >= 2 && data.name.size() <= 100
+
+        // Email: text, at most 254 characters, looks like name@example.com
+        && data.email is string && data.email.size() <= 254
+        && data.email.matches('^[^@\\s]+@[^@\\s]+[.][^@\\s]{2,}$')
+
+        // Phone: text, at most 30 characters (may be empty – it is optional)
+        && data.phone is string && data.phone.size() <= 30
+
+        // Inquiry type: one of the 4 options in the form
+        && data.inquiryType in ['general', 'feedback', 'events-catering', 'business-partnership']
+
+        // Outlet: text, at most 100 characters (empty = "Not outlet-specific")
+        && data.outlet is string && data.outlet.size() <= 100
+
+        // Message: text, 10–1000 characters
+        && data.message is string && data.message.size() >= 10 && data.message.size() <= 1000
+
+        // The privacy box must be ticked
+        && data.consent == true
+
+        // Time must be set by Google's server (stops fake dates)
+        && data.createdAt == request.time;
+    }
+  }
+}

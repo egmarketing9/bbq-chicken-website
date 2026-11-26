@@ -124,7 +124,7 @@
           <a class="btn btn--outline contact-info__outlets" href="outlets.html">Find Our Outlets <span aria-hidden="true">&rarr;</span></a>
         </section>
 
-        <!-- RIGHT: contact form (checked and handled by js/contact.js – TEST MODE, nothing is sent yet) -->
+        <!-- RIGHT: contact form (checked by js/contact.js, saved to Firestore via js/firebase.js) -->
         <section class="contact-card" aria-labelledby="form-title">
           <h2 class="contact-card__title" id="form-title">Send Us a Message</h2>
           <p class="form-intro">All fields are required unless marked <span class="form-optional">(optional)</span>.</p>
@@ -189,7 +189,7 @@
               <input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off">
             </div>
 
-            <!-- Messages such as "Test mode…" or "Please fix…" appear here -->
+            <!-- Messages such as "Thank you!…" or "Please fix…" appear here -->
             <p class="form-status" role="status" data-form-status></p>
 
             <noscript>

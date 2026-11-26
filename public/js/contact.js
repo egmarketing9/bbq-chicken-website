@@ -5,7 +5,7 @@
    3. Form checking (validation) and error messages
    4. Spam protection (honeypot + 3-second minimum)
    5. Sending: ONE function, submitInquiry(data)
-      TEST MODE for now: nothing is sent anywhere.
+      saves to Firestore (inquiries collection).
    ===================================================== */
 
 import { contactInfo } from '../data/site-data.js';
@@ -15,7 +15,8 @@ const pageLoadedAt = Date.now();
 const MIN_FILL_TIME_MS = 3000;            // faster than this = probably a bot
 const MESSAGE_MAX = 1000;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const TEST_MODE_MESSAGE = 'Test mode: the form is not connected yet, so your message was not sent.';
+const SUCCESS_MESSAGE = "Thank you! We've received your message and will get back to you soon.";
+const ERROR_MESSAGE = 'Sorry, something went wrong. Please try again later.';
 
 const INQUIRY_TYPES = {
   'general': 'General Inquiry',
@@ -27,14 +28,16 @@ const INQUIRY_TYPES = {
 
 /* =====================================================
    5. SENDING – the ONLY place where messages are sent.
-   Phase 5: replace the inside of this function with the
-   Firestore code. Nothing else in this file needs to change.
+   Saves the message to Firestore ("inquiries" collection).
+   firestore.rules checks every message again on Google's side.
    ===================================================== */
 export async function submitInquiry(data) {
-  // TEST MODE: the data is NOT sent or stored anywhere.
-  // Short pause so you can see the button switch to "Sending…".
-  await new Promise((resolve) => setTimeout(resolve, 500));
-  return { sent: false, testMode: true };
+  // Load Firebase only when someone actually sends a message.
+  // This keeps the page fast, and the rest of the page still works
+  // even if Google's CDN is blocked.
+  const { db, collection, addDoc, serverTimestamp } = await import('./firebase.js');
+  await addDoc(collection(db, 'inquiries'), { ...data, createdAt: serverTimestamp() });
+  return { sent: true };
 }
 
 
@@ -227,7 +230,7 @@ function setUpContactForm(form) {
     // Silently ignore: show the normal message, send nothing.
     const looksLikeSpam = honeypot.value !== '' || Date.now() - pageLoadedAt < MIN_FILL_TIME_MS;
     if (looksLikeSpam) {
-      setStatus(TEST_MODE_MESSAGE); // when connected: show the normal "thank you" message here
+      setStatus(SUCCESS_MESSAGE, 'success');
       return;
     }
 
@@ -239,23 +242,21 @@ function setUpContactForm(form) {
       return;
     }
 
-    // Send (test mode for now)
+    // Send to Firestore
     isSubmitting = true;
     submitButton.disabled = true;
     submitButton.textContent = 'Sending…';
 
     try {
-      const result = await submitInquiry(collectData());
-      if (result.testMode) {
-        setStatus(TEST_MODE_MESSAGE);
-      } else if (result.sent) {
-        setStatus('Thank you! Your message has been sent. We will get back to you soon.', 'success');
-        form.reset();
-        changed.clear();
-        updateCounter();
-      }
-    } catch {
-      setStatus('Sorry, something went wrong and your message was not sent. Please try again later.', 'error');
+      await submitInquiry(collectData());
+      setStatus(SUCCESS_MESSAGE, 'success');
+      form.reset();
+      changed.clear();
+      updateCounter();
+    } catch (error) {
+      // Technical details for developers only (browser console), never shown to visitors
+      console.error('Contact form: the message could not be saved.', error);
+      setStatus(ERROR_MESSAGE, 'error');
     } finally {
       isSubmitting = false;
       submitButton.disabled = false;
