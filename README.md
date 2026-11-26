@@ -2,6 +2,8 @@
 
 Public company and restaurant website for BB.Q Chicken East Malaysia.
 
+**Maintaining the website?** See [MAINTENANCE.md](MAINTENANCE.md) for step-by-step instructions.
+
 ## Tech stack
 - HTML5, CSS3, JavaScript (ES modules) – no frameworks
 - Firebase Hosting (Spark/free plan)
