@@ -40,6 +40,9 @@ All company information, menu items, outlet details and promotions are
 - [ ] Remove `noindex` from `public/privacy.html` once the policy is approved
 - [ ] Replace all `[PLACEHOLDER]` and `[TO CONFIRM]` content
 - [ ] Add the real logo, photos, social links and outlet details
-- [ ] Connect the contact form (Firestore)
+- [x] Connect the contact form (Firestore)
 - [ ] Add the company as an Owner of the Firebase project
 - [ ] Connect the company domain
+- [ ] Add a 1200×630 sharing image at `public/images/og-image.jpg`
+- [ ] Update `og:url`, `og:image` and `twitter:image` to the final domain (all pages)
+- [ ] Replace the placeholder `public/favicon.svg` with the official logo icon
