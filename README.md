@@ -35,6 +35,27 @@ Home · About Us · Our Menu · Promotions · Our Outlets · Contact Us · Priva
 All company information, menu items, outlet details and promotions are
 **placeholders** until confirmed by BB.Q Chicken East Malaysia.
 
+## Adding photos
+Use **WebP** or a well-compressed **JPG** (quality about 75–80). A free tool such as Squoosh (squoosh.app) can resize and compress photos.
+
+| Photo | File (inside `public/`) | Size | Aim for |
+|---|---|---|---|
+| Hero (homepage banner) | `images/hero/hero.jpg` | 1920 px wide | under ~400 KB |
+| Outlets page banner | `images/outlets/banner.jpg` | 1920 px wide | under ~400 KB |
+| Menu cards | `images/menu/<item id>.jpg`, e.g. `golden-olive-chicken.jpg` | about 800×600 (4:3) | under ~200 KB |
+| Promotions | `images/promotions/<promotion id>.jpg` | about 800×600 (4:3) | under ~200 KB |
+| About gallery | `images/about/about-1.jpg` … `about-6.jpg` | about 800×600 (4:3) | under ~200 KB |
+| Sharing image | `images/og-image.jpg` | exactly 1200×630 | under ~300 KB |
+
+Keep these exact file names (lowercase, dashes, no spaces). If you use WebP, write `.webp` instead of `.jpg` in the path.
+
+**How to switch a photo on:**
+- **Menu / promotions:** add the photo file to the folder, then in `public/data/menu-data.js` (or `promotions-data.js`) change `image: ''` to the path, e.g. `image: 'images/menu/golden-olive-chicken.jpg'`. Each menu item already notes its planned path.
+- **About gallery:** in `public/about.html`, remove the comment markers around that photo's `<img>` line (see the note above the gallery).
+- **Hero / outlets banner:** follow the instructions in the comment in `public/css/style.css` (search for `hero.jpg` or `banner.jpg`).
+
+**Replacing a photo later:** give the new file a new name (e.g. `golden-olive-chicken-2.jpg`) and update the path. Visitors' browsers keep photos for 7 days, so a replacement with the same name may not show straight away.
+
 ## Before launch checklist
 - [ ] Remove the `X-Robots-Tag: noindex, nofollow` header from `firebase.json`
 - [ ] Remove `noindex` from `public/privacy.html` once the policy is approved
@@ -46,3 +67,4 @@ All company information, menu items, outlet details and promotions are
 - [ ] Add a 1200×630 sharing image at `public/images/og-image.jpg`
 - [ ] Update `og:url`, `og:image` and `twitter:image` to the final domain (all pages)
 - [ ] Replace the placeholder `public/favicon.svg` with the official logo icon
+- [ ] Consider self-hosting Google Fonts (faster first display; Google Fonts could then be removed from the CSP and the privacy policy)

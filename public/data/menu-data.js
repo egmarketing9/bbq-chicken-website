@@ -14,8 +14,13 @@
    - category:    must match one of the category ids below
                   (e.g. 'fried-chicken')
    - description: one short sentence
-   - image:       path to the photo, e.g. 'images/menu/golden-olive-chicken.jpg'
-                  (if the file is missing, a grey placeholder is shown)
+   - image:       '' (empty) = no photo yet: a grey placeholder is shown
+                  and nothing is downloaded.
+                  To add a photo: add the photo file to images/menu/
+                  (name it after the id, e.g. golden-olive-chicken.jpg),
+                  then put its path here:
+                  image: 'images/menu/golden-olive-chicken.jpg',
+                  (see "Adding photos" in README.md for sizes)
    - price:       null = no price shown.
                   A number shows a price, e.g. 12.9 shows "RM 12.90".
                   Write numbers WITHOUT quotes or "RM".
@@ -44,7 +49,7 @@ export const menuItems = [
     name: 'Golden Olive Chicken',
     category: 'fried-chicken',
     description: 'Crispy, golden fried chicken served the classic BB.Q way.',
-    image: 'images/menu/golden-olive-chicken.jpg',
+    image: '', // no photo yet – add later: 'images/menu/golden-olive-chicken.jpg'
     price: null,
     bestSeller: true,
     bestSellerOrder: 1,
@@ -54,7 +59,7 @@ export const menuItems = [
     name: 'Golden Fried Chicken',
     category: 'fried-chicken',
     description: 'Classic fried chicken with a crunchy, golden coating.',
-    image: 'images/menu/golden-fried-chicken.jpg',
+    image: '', // no photo yet – add later: 'images/menu/golden-fried-chicken.jpg'
     price: null,
     bestSeller: false,
   },
@@ -63,7 +68,7 @@ export const menuItems = [
     name: 'Golden Fried Chicken Strips',
     category: 'fried-chicken',
     description: 'Tender chicken strips fried until golden and crunchy.',
-    image: 'images/menu/golden-fried-chicken-strips.jpg',
+    image: '', // no photo yet – add later: 'images/menu/golden-fried-chicken-strips.jpg'
     price: null,
     bestSeller: true,
     bestSellerOrder: 6,
@@ -73,7 +78,7 @@ export const menuItems = [
     name: 'Soy Garlic Chicken',
     category: 'fried-chicken',
     description: 'Crispy fried chicken coated in a savoury soy garlic sauce.',
-    image: 'images/menu/soy-garlic-chicken.jpg',
+    image: '', // no photo yet – add later: 'images/menu/soy-garlic-chicken.jpg'
     price: null,
     bestSeller: true,
     bestSellerOrder: 2,
@@ -83,7 +88,7 @@ export const menuItems = [
     name: 'Cheesling Chicken',
     category: 'fried-chicken',
     description: 'Fried chicken finished with a cheesy seasoning.',
-    image: 'images/menu/cheesling-chicken.jpg',
+    image: '', // no photo yet – add later: 'images/menu/cheesling-chicken.jpg'
     price: null,
     bestSeller: true,
     bestSellerOrder: 3,
@@ -93,7 +98,7 @@ export const menuItems = [
     name: 'Mala Hot Chicken',
     category: 'fried-chicken',
     description: 'Fried chicken with the bold, tingly heat of mala spice.',
-    image: 'images/menu/mala-hot-chicken.jpg',
+    image: '', // no photo yet – add later: 'images/menu/mala-hot-chicken.jpg'
     price: null,
     bestSeller: true,
     bestSellerOrder: 4,
@@ -103,7 +108,7 @@ export const menuItems = [
     name: 'Red Spicy Chicken',
     category: 'fried-chicken',
     description: 'Fried chicken with a fiery red spice for those who like it hot.',
-    image: 'images/menu/red-spicy-chicken.jpg',
+    image: '', // no photo yet – add later: 'images/menu/red-spicy-chicken.jpg'
     price: null,
     bestSeller: false,
   },
@@ -114,7 +119,7 @@ export const menuItems = [
     name: 'Korean Charbroiled Chicken',
     category: 'grilled-chicken',
     description: 'Chicken grilled over the flame for a smoky, charred flavour.',
-    image: 'images/menu/korean-charbroiled-chicken.jpg',
+    image: '', // no photo yet – add later: 'images/menu/korean-charbroiled-chicken.jpg'
     price: null,
     bestSeller: true,
     bestSellerOrder: 5,
@@ -124,7 +129,7 @@ export const menuItems = [
     name: 'Jamaican Jerk Grilled Chicken',
     category: 'grilled-chicken',
     description: 'Grilled chicken with bold, smoky jerk-style spices.',
-    image: 'images/menu/jamaican-jerk-grilled-chicken.jpg',
+    image: '', // no photo yet – add later: 'images/menu/jamaican-jerk-grilled-chicken.jpg'
     price: null,
     bestSeller: false,
   },

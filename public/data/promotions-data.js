@@ -5,8 +5,8 @@
    1. Copy the example below and paste it inside the [ ].
    2. Remove the "// " at the start of each copied line.
    3. Fill in every field (keep the quotes ' ' around text).
-   4. Put the promotion photo in public/images/promotions/
-      and use the same file name in "image".
+   4. Add the photo file to public/images/promotions/,
+      then put its path in "image" (or leave image: '' for now).
    5. If you add more than one promotion, separate them
       with a comma after the closing }.
 
@@ -14,7 +14,12 @@
    - id:          unique name, lowercase, dashes instead of spaces
    - title:       short promotion name
    - description: one or two sentences about the offer
-   - image:       path to the photo, e.g. 'images/promotions/my-promo.jpg'
+   - image:       '' (empty) = no photo yet: a grey placeholder is shown
+                  and nothing is downloaded.
+                  To add a photo: add the photo file to images/promotions/,
+                  then put its path here, e.g.
+                  image: 'images/promotions/my-promo.jpg',
+                  (see "Adding photos" in README.md for sizes)
    - startDate:   first day it shows, format YYYY-MM-DD
    - endDate:     last day it shows, format YYYY-MM-DD
 

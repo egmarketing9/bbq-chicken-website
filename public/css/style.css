@@ -1153,6 +1153,26 @@ html:not(.js) .nav-menu {
   text-align: center;
 }
 
+/* Stop the page jumping: reserve about the height of 2 outlet cards until
+   js/outlets.js fills each list (measured: 782px phones, 427px tablets,
+   379px desktops). If outlet details change a lot, re-measure these numbers.
+   Only while the list is still empty (it then holds only the <noscript>). */
+.js .outlets-page [data-outlets]:not(:has(> :not(noscript))) {
+  min-height: 48rem; /* 768px: 2 cards stacked */
+}
+
+@media (min-width: 600px) {
+  .js .outlets-page [data-outlets]:not(:has(> :not(noscript))) {
+    min-height: 26rem; /* 416px */
+  }
+}
+
+@media (min-width: 900px) {
+  .js .outlets-page [data-outlets]:not(:has(> :not(noscript))) {
+    min-height: 23rem; /* 368px */
+  }
+}
+
 
 /* =====================================================
    20. PROMOTIONS PAGE (promotions.html)
@@ -1308,6 +1328,14 @@ html:not(.js) .nav-menu {
    22. MENU PAGE (menu.html)
    Cards reuse .card-grid / .card; empty state reuses .empty-state.
    ===================================================== */
+
+/* Stop the page jumping: until js/menu.js fills the list, keep at least one
+   screen of space, so the sections below start off-screen. The full menu is
+   always taller than this, so nothing visible moves when the cards appear.
+   Only while the list is still empty (it then holds only the <noscript>). */
+.js [data-menu-items]:not(:has(> :not(noscript))) {
+  min-height: 100vh;
+}
 
 /* --- Filter buttons: one row that scrolls sideways on phones, centred from 600px --- */
 .menu-filters {
