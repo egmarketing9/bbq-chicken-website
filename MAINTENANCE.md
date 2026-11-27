@@ -311,9 +311,9 @@ Short version: put the file in the right `public/images/…` folder, then change
   resized to 180×240 (about 32 KB instead of 263 KB). It is shown 44 px tall on phones, 56 px on desktop,
   and on a white badge in the footer.
 
-Next to the logo, the words **"East Malaysia"** are normal text (class `brand__region`), so the brand reads
-"bb.q CHICKEN East Malaysia". The image's `alt="BB.Q Chicken"` plus that label give screen readers the same
-words.
+Next to the logo, the words **"BB.Q Chicken East Malaysia"** are normal text (class `brand__region`); on narrow
+screens they wrap onto two lines ("BB.Q Chicken" / "East Malaysia"). The logo image is decorative (`alt=""`),
+so screen readers read the name once, from the text.
 
 **To replace the logo later** (e.g. with a horizontal or SVG version from the company):
 1. Prepare a small web version (a few hundred pixels wide, ideally under 50 KB), and give it a **new file
