@@ -29,6 +29,12 @@
   <!-- Tell CSS that JavaScript is available (used for the mobile menu) -->
   <script src="js/js-detect.js"></script>
 
+  <!-- Announcement banner: loaded early and render-blocking so it never makes the page jump -->
+  <link rel="modulepreload" href="data/announcement-data.js">
+  <link rel="modulepreload" href="js/promotions.js">
+  <link rel="modulepreload" href="data/promotions-data.js">
+  <script type="module" src="js/announcement.js" blocking="render"></script>
+
   <!-- Google Fonts: Poppins (headings) and Noto Sans (body), with font-display: swap -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

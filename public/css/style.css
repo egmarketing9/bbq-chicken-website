@@ -1890,3 +1890,64 @@ html:not(.js) .nav-menu {
     transform: none !important;
   }
 }
+
+
+/* =====================================================
+   28. ANNOUNCEMENT BANNER (added by js/announcement.js)
+   A slim red bar above the navbar. It scrolls away
+   normally; the sticky navbar still sticks to the top.
+   ===================================================== */
+.announcement {
+  background: var(--color-red);
+  color: var(--color-white);
+}
+
+.announcement__inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+}
+
+.announcement__text {
+  flex: 1;
+  padding: 0.5rem 0;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.announcement__link {
+  color: var(--color-white);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  white-space: nowrap;
+}
+
+.announcement__link:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* White focus ring: the red one would be invisible on the red bar */
+.announcement :focus-visible {
+  outline-color: var(--color-white);
+  outline-offset: 2px;
+}
+
+.announcement__close {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  margin-right: -0.625rem; /* line the ✕ up with the page edge */
+  color: var(--color-white);
+  font-size: 1rem;
+  line-height: 1;
+  border-radius: 6px;
+}
+
+.announcement__close:hover {
+  background: rgba(0, 0, 0, 0.15);
+}

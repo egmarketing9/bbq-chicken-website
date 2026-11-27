@@ -33,7 +33,7 @@ There is no build step: the files you edit are exactly the files that go online.
 |---|---|
 | `public/` | **Everything visitors see.** Only this folder is uploaded to the website. |
 | `public/*.html` | The 8 pages: `index` (Home), `about`, `menu`, `promotions`, `outlets`, `contact`, `privacy`, `404` |
-| `public/data/` | **The content you will edit most** (menu, promotions, outlets, social links) |
+| `public/data/` | **The content you will edit most** (menu, promotions, outlets, social links, announcement banner) |
 | `public/css/style.css` | All the styling (colours, layout) |
 | `public/js/` | Page behaviour (menu filters, contact form, etc.) – you rarely need to touch this |
 | `public/images/` | Photos, logo (see [Adding photos](README.md#adding-photos)) |
@@ -50,6 +50,8 @@ There is no build step: the files you edit are exactly the files that go online.
 | `public/data/promotions-data.js` | Promotions (with start and end dates) |
 | `public/data/outlets-data.js` | Outlet addresses, opening hours, phone numbers, map links |
 | `public/data/site-data.js` | Social media links and the Contact page details |
+
+Also in `public/data/`: `announcement-data.js` – the optional red bar at the top of every page (see [g. Announcement banner](#g-announcement-banner--publicdataannouncement-datajs)).
 
 ---
 
@@ -327,6 +329,44 @@ Short version: put the file in the right `public/images/…` folder, then change
 
 **Images are kept in visitors' browsers for 7 days.** When you *replace* an existing image, give the new
 file a new name (e.g. `logo-2.svg`) and update the paths, so everyone sees the new version straight away.
+
+### g. Announcement banner – `public/data/announcement-data.js`
+
+A slim red bar at the very top of every page (above the navbar), with an optional link and a close button (✕).
+Use it for short, important news, e.g. a new outlet opening or holiday closing days. **Only publish real,
+approved information.**
+
+**Add one** – copy the commented-out example inside the `[ ]`, remove the `// ` at the start of each line,
+and fill it in:
+```js
+export const announcements = [
+  {
+    id: 'cny-2027-hours',
+    message: 'One short sentence for the announcement.',
+    linkText: 'View promotions',
+    linkUrl: 'promotions.html',
+    startDate: '2027-02-01',
+    endDate: '2027-02-14',
+  },
+];
+```
+- **`id`** – lowercase with dashes. **Use a new `id` for every new announcement.** When a visitor closes
+  the bar, their browser remembers that `id` and never shows it again. If you reuse an old `id`, people who
+  closed the old announcement will not see the new one.
+- **`message`** – keep it to one short sentence; it wraps onto two lines on phones.
+- **Link (optional)** – `linkText` is the link's words, `linkUrl` is a page name (e.g. `promotions.html`,
+  `outlets.html`) or a full address starting with `https://`. For no link, delete both lines.
+
+**Schedule it** – the bar shows only from `startDate` to `endDate` (both days included, Malaysia time,
+format **YYYY-MM-DD**). You can add it weeks in advance: it appears and disappears by itself.
+
+**More than one?** Only the **first** active announcement in the list is shown. Put the most important one first.
+
+**Remove it** – either let it expire (it disappears after `endDate`), or delete its block from `{` to `},`.
+With no active announcement, no bar is shown at all.
+
+**Fixing a typo** in a live announcement: just edit `message`. Keep the same `id` if it's a small fix; change
+the `id` if you want visitors who already closed it to see it again.
 
 ---
 
