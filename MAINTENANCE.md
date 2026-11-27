@@ -324,11 +324,21 @@ so screen readers read the name once, from the text.
 3. A horizontal logo is much wider: the on-screen size is set by `.brand__logo` in `public/css/style.css`
    (section 6, "Logo / brand"). Preview on phone and desktop and ask a developer to adjust it if needed.
 
-**Favicon** (the small icon in the browser tab) – the current `public/favicon.svg` is a temporary red circle.
-- Replace `public/favicon.svg` with the official icon (square, SVG).
-- Using a PNG instead (at least 48×48)? Save it as `public/favicon.png` and in **all 8 pages** change
-  `href="favicon.svg" type="image/svg+xml"` to `href="favicon.png" type="image/png"`
-  (in `404.html`: `href="/favicon.png"`).
+**Favicon** (the small icon in the browser tab and on phone home screens) – a temporary square crop of
+the chicken icon (`public/images/logo/chicken-icon.png`, the source file), in 3 sizes in `public/images/logo/`:
+
+| File | Size | Used for |
+|---|---|---|
+| `favicon-32.png` | 32×32 | Browser tabs and bookmarks |
+| `favicon-192.png` | 192×192 | Android home screen / Google |
+| `apple-touch-icon.png` | 180×180 | iPhone / iPad home screen |
+
+To replace it (e.g. with an official icon file from the company):
+1. Make the 3 sizes from a **square** icon, as PNG. The 192 and 180 versions need a little white space
+   around the edge, because phones round the corners.
+2. Give them **new file names** (e.g. `favicon-32-v2.png`), because images are cached for 7 days (see below).
+3. In **all 8 `.html` files**, update the 3 lines under `<!-- Favicon: … -->` near the top
+   (in `404.html` the paths start with `/`).
 
 **Images are kept in visitors' browsers for 7 days.** When you *replace* an existing image, give the new
 file a new name (e.g. `logo-2.svg`) and update the paths, so everyone sees the new version straight away.
