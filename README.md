@@ -62,11 +62,12 @@ Keep these exact file names (lowercase, dashes, no spaces). If you use WebP, wri
 - [ ] Remove the `X-Robots-Tag: noindex, nofollow` header from `firebase.json`
 - [ ] Remove `noindex` from `public/privacy.html` once the policy is approved
 - [ ] Replace all `[PLACEHOLDER]` and `[TO CONFIRM]` content
-- [ ] Add the real logo, photos, social links and outlet details
+- [ ] Add photos, social links and outlet details
 - [x] Connect the contact form (Firestore)
 - [ ] Add the company as an Owner of the Firebase project
 - [ ] Connect the company domain
 - [ ] Add a 1200×630 sharing image at `public/images/og-image.jpg`
 - [ ] Update `og:url`, `og:image` and `twitter:image` to the final domain (all pages)
 - [ ] Replace the placeholder `public/favicon.svg` with the official logo icon
+- [ ] Ask the company for transparent PNG/SVG, white and horizontal logo versions, and make a favicon from the chicken icon
 - [ ] Consider self-hosting Google Fonts (faster first display; Google Fonts could then be removed from the CSP and the privacy policy)

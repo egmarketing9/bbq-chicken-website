@@ -177,23 +177,27 @@ section {
   min-height: var(--header-height);
 }
 
-/* --- Logo / brand (text placeholder until the official logo is supplied) --- */
+/* --- Logo / brand: logo image + "East Malaysia" label, one link --- */
 .brand {
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  gap: 0.625rem;
   line-height: 1.2;
 }
 
-.brand__name {
-  font-family: var(--font-heading);
-  font-weight: 700;
-  font-size: 1rem;
-  color: var(--color-black);
+/* Height set here; width follows automatically (the HTML width/height
+   attributes keep the space reserved, so nothing jumps while it loads) */
+.brand__logo {
+  width: auto;
+  height: 2.75rem;  /* 44px on phones */
 }
 
-.brand__placeholder {
-  font-size: 0.6875rem;
-  color: var(--color-red);
+.brand__region {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  color: var(--color-black);
+  white-space: nowrap;
 }
 
 /* --- Hamburger button (phones and tablets) --- */
@@ -302,8 +306,12 @@ html:not(.js) .nav-menu {
 
 /* --- Menu links: desktop layout (900px and wider) --- */
 @media (min-width: 900px) {
-  .brand__name {
-    font-size: 1.125rem;
+  .brand__logo {
+    height: 3.5rem;  /* 56px on desktop */
+  }
+
+  .brand__region {
+    font-size: 1.0625rem;
   }
 
   .js .nav-toggle {
@@ -969,13 +977,26 @@ html:not(.js) .nav-menu {
   border-radius: 2px;
 }
 
-/* Brand: same as the navbar, recoloured for the dark background */
-.brand--footer .brand__name {
-  color: var(--color-white);
+/* Brand: the logo has a white background, so it sits on a small white
+   rounded badge; the label is white on the dark footer */
+.brand--footer {
+  gap: 0.875rem;
 }
 
-.brand--footer .brand__placeholder {
-  color: #BBBBBB;
+.brand__badge {
+  flex-shrink: 0;
+  padding: 0.5rem;
+  background: var(--color-white);
+  border-radius: 12px;
+}
+
+.brand--footer .brand__logo {
+  height: 4rem;  /* 64px */
+}
+
+.brand--footer .brand__region {
+  font-size: 1.0625rem;
+  color: var(--color-white);
 }
 
 .footer__tagline {

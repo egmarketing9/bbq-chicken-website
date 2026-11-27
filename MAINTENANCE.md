@@ -305,21 +305,24 @@ Short version: put the file in the right `public/images/…` folder, then change
 
 ### f. Logo and favicon
 
-**Logo** – there is no logo file yet; a text placeholder is shown instead. To add the real logo:
-1. Save the logo as `public/images/logo/logo.svg` (or `logo.png`).
-2. In **all 8 `.html` files**, the logo appears **twice** (header and footer). Find this:
-   ```html
-        <span class="brand__name">BB.Q Chicken East Malaysia</span>
-        <span class="brand__placeholder" aria-hidden="true">[PLACEHOLDER: official logo]</span>
-   ```
-   and replace both lines with:
-   ```html
-        <img src="images/logo/logo.svg" alt="BB.Q Chicken East Malaysia" width="160" height="48">
-   ```
-   - In `404.html` only, the path starts with `/`: `src="/images/logo/logo.svg"`.
-   - Set `width` and `height` to your logo's real proportions (e.g. a 800×240 logo → `width="160" height="48"`).
-3. Preview on phone and desktop width. If the size looks wrong, adjust `width` / `height` or ask a developer
-   to add a style for it.
+**Logo** – the official stacked logo is used in the header and footer of all 8 pages:
+- `public/images/logo/bbq-chicken-logo.png` – the original file from the company (1024×1024, not used by the pages).
+- `public/images/logo/bbq-chicken-logo-web.png` – the version the website uses: white margins trimmed,
+  resized to 180×240 (about 32 KB instead of 263 KB). It is shown 44 px tall on phones, 56 px on desktop,
+  and on a white badge in the footer.
+
+Next to the logo, the words **"East Malaysia"** are normal text (class `brand__region`), so the brand reads
+"bb.q CHICKEN East Malaysia". The image's `alt="BB.Q Chicken"` plus that label give screen readers the same
+words.
+
+**To replace the logo later** (e.g. with a horizontal or SVG version from the company):
+1. Prepare a small web version (a few hundred pixels wide, ideally under 50 KB), and give it a **new file
+   name**, e.g. `bbq-chicken-logo-horizontal.svg` (images are cached for 7 days – see the note below).
+2. In **all 8 `.html` files** the logo appears **twice** (header and footer). Change `src` to the new file,
+   and set `width` and `height` to the new file's real pixel size (or proportions, e.g. 600×150) so the
+   page doesn't jump while it loads. In `404.html` the path starts with `/`.
+3. A horizontal logo is much wider: the on-screen size is set by `.brand__logo` in `public/css/style.css`
+   (section 6, "Logo / brand"). Preview on phone and desktop and ask a developer to adjust it if needed.
 
 **Favicon** (the small icon in the browser tab) – the current `public/favicon.svg` is a temporary red circle.
 - Replace `public/favicon.svg` with the official icon (square, SVG).
