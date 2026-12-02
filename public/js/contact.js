@@ -63,7 +63,9 @@ function fillContactDetail(element, value) {
   if (EMAIL_PATTERN.test(text)) {
     const link = document.createElement('a');
     link.href = `mailto:${text}`;
-    link.textContent = text;
+    // <wbr> = the only place the address may break (right after the "@")
+    const at = text.indexOf('@') + 1;
+    link.append(text.slice(0, at), document.createElement('wbr'), text.slice(at));
     element.append(link);
   } else if (/^\+?[\d\s-]+$/.test(text) && text.replace(/\D/g, '').length >= 7) {
     const link = document.createElement('a');

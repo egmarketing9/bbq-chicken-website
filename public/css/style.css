@@ -974,9 +974,17 @@ html:not(.js) .nav-menu {
 
 @media (min-width: 900px) {
   .footer__grid {
-    grid-template-columns: 1.5fr 1fr 1fr 1fr;
-    gap: 2rem;
     padding-block: 4.5rem;
+  }
+}
+
+/* 4 columns from 1024px: Quick Links, Contact and Follow Us are exactly as wide
+   as their longest line (so the email and phone lines never wrap); the brand
+   column takes the remaining space. 600–1023px stays 2 columns. */
+@media (min-width: 1024px) {
+  .footer__grid {
+    grid-template-columns: minmax(0, 1fr) auto auto auto;
+    column-gap: 3rem;
   }
 }
 
@@ -1051,9 +1059,37 @@ html:not(.js) .nav-menu {
   gap: 0.75rem;
 }
 
-/* Long email addresses may break onto a second line on small phones */
-.footer__contact dd {
-  overflow-wrap: anywhere;
+/* Email addresses never break inside a word: the only break point is
+   the <wbr> right after the "@" (used only if the line truly can't fit) */
+.footer__contact a[href^="mailto:"],
+.contact-info a[href^="mailto:"] {
+  overflow-wrap: normal;
+}
+
+/* From 400px there is always room for the whole address: keep it in one
+   piece (inside a sentence it moves to the next line as a whole) */
+@media (min-width: 400px) {
+  .footer__contact a[href^="mailto:"],
+  .contact-info a[href^="mailto:"] {
+    white-space: nowrap;
+  }
+
+  /* switch off the break point after the "@" */
+  .footer__contact a[href^="mailto:"] wbr,
+  .contact-info a[href^="mailto:"] wbr {
+    display: none;
+  }
+}
+
+/* Outlet phone list (built by js/footer.js), footer + Contact page */
+.phone-list {
+  display: grid;
+  gap: 0.375rem;
+}
+
+.phone-list__name,
+.phone-list__number {
+  white-space: nowrap;
 }
 
 .footer__contact dt {
@@ -1496,10 +1532,18 @@ html:not(.js) .nav-menu {
   align-items: start;
 }
 
+/* Two equal columns first, so the email and phone lines in the info box
+   fit on one line; the form gets the extra width from 1100px */
 @media (min-width: 900px) {
   .contact-layout {
-    grid-template-columns: 2fr 3fr;
+    grid-template-columns: 1fr 1fr;
     gap: 2rem;
+  }
+}
+
+@media (min-width: 1100px) {
+  .contact-layout {
+    grid-template-columns: 2fr 3fr;
   }
 }
 

@@ -14,6 +14,8 @@
    FIELDS
    - id:           unique name, lowercase, dashes instead of spaces
    - name:         outlet name
+   - shortName:    short name for the phone list in the footer and on
+                   the Contact page (e.g. 'Centre Point KK')
    - city / state: location
    - address:      full street address
    - openingHours: e.g. 'Daily, 10:00 am – 10:00 pm'
@@ -25,6 +27,7 @@ export const outlets = [
   {
     id: 'bintang-megamall-miri',
     name: 'Bintang Megamall Miri',
+    shortName: 'Bintang Megamall',
     city: 'Miri',
     state: 'Sarawak',
     address: 'G.48A, Ground Floor, Bintang Megamall, Bintang Jaya, 98000 Miri, Sarawak',
@@ -35,6 +38,7 @@ export const outlets = [
   {
     id: 'miri-times-square',
     name: 'Miri Times Square',
+    shortName: 'Miri Times Square',
     city: 'Miri',
     state: 'Sarawak',
     address: 'Lot A-1-27, First Floor, Marina Times Square, Marina Park City, 98000 Miri, Sarawak',
@@ -45,6 +49,7 @@ export const outlets = [
   {
     id: 'center-point-sabah',
     name: 'Center Point Sabah',
+    shortName: 'Centre Point KK',
     city: 'Kota Kinabalu',
     state: 'Sabah',
     address: 'Lot A2, 5th Floor, Centre Point Sabah, 1 Lorong Centre Point, 88000 Kota Kinabalu, Sabah',
@@ -55,6 +60,7 @@ export const outlets = [
   {
     id: 'eg-mall-inanam',
     name: 'EG Mall Inanam',
+    shortName: 'EG Mall Inanam',
     city: 'Kota Kinabalu',
     state: 'Sabah',
     address: 'Lot 3C, Ground Floor, EG Mall, Servay Inanam, 88400 Kota Kinabalu, Sabah',

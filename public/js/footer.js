@@ -3,9 +3,11 @@
    Loaded automatically by main.js on every page.
    1. Current year in the copyright line
    2. Social links (Facebook, Instagram, TikTok) from data/site-data.js
+   3. Outlet phone list (footer + Contact page) from data/outlets-data.js
    ===================================================== */
 
 import { socialLinks } from '../data/site-data.js';
+import { outlets } from '../data/outlets-data.js';
 
 
 /* ---------- 1. Current year ---------- */
@@ -58,4 +60,52 @@ document.querySelectorAll('[data-social]').forEach((item) => {
       : '[Link must start with https://]';
     item.after(note);
   }
+});
+
+
+/* ---------- 3. Outlet phone list ---------- */
+// Fills every <dd data-outlet-phones> with one tap-to-call line per outlet,
+// e.g. "Miri Times Square – 011-1076 8633". The numbers come only from
+// data/outlets-data.js; the <noscript> text in the HTML is the fallback.
+
+function isRealPhone(value) {
+  return typeof value === 'string' && value.trim() !== ''
+    && !value.includes('[PLACEHOLDER') && !value.includes('[TO CONFIRM');
+}
+
+// '+60 11-1076 8633' -> '011-1076 8633' (how Malaysians usually write it)
+function toLocalFormat(phone) {
+  return phone.trim().replace(/^\+60\s?/, '0');
+}
+
+function createPhoneList() {
+  const list = document.createElement('ul');
+  list.className = 'phone-list';
+
+  outlets.filter((outlet) => isRealPhone(outlet.phone)).forEach((outlet) => {
+    const item = document.createElement('li');
+    const link = document.createElement('a');
+    link.href = `tel:${outlet.phone.replace(/[^\d+]/g, '')}`;
+
+    // Name and number each stay on one line; on small phones the line may
+    // break only between them (after the dash)
+    const name = document.createElement('span');
+    name.className = 'phone-list__name';
+    name.textContent = outlet.shortName || outlet.name;
+
+    const number = document.createElement('span');
+    number.className = 'phone-list__number';
+    number.textContent = toLocalFormat(outlet.phone);
+
+    link.append(name, ' – ', number);
+    item.append(link);
+    list.append(item);
+  });
+
+  return list;
+}
+
+document.querySelectorAll('[data-outlet-phones]').forEach((element) => {
+  const list = createPhoneList();
+  if (list.children.length) element.replaceChildren(list);
 });
