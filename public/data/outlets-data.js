@@ -39,7 +39,7 @@ export const outlets = [
     state: 'Sarawak',
     address: 'Lot A-1-27, First Floor, Marina Times Square, Marina Park City, 98000 Miri, Sarawak',
     openingHours: 'Daily, 10:00 AM – 10:00 PM',
-    phone: '+60 85-326 855',
+    phone: '+60 11-1076 8633',
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=BBQ%20Chicken%20Miri%20Times%20Square&query_place_id=ChIJRY8WOttJHzIRWs2pXapHVzI',
   },
   {
@@ -49,7 +49,7 @@ export const outlets = [
     state: 'Sabah',
     address: 'Lot A2, 5th Floor, Centre Point Sabah, 1 Lorong Centre Point, 88000 Kota Kinabalu, Sabah',
     openingHours: 'Daily, 11:00 AM – 9:00 PM',
-    phone: '+60 11-1076 8263',
+    phone: '+60 11-1070 3995',
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=bb.q%20Chicken%20Center%20Point%20Sabah&query_place_id=ChIJ2wFOLTxpOzIRr79yv_Xh3x0',
   },
   {
@@ -59,7 +59,7 @@ export const outlets = [
     state: 'Sabah',
     address: 'Lot 3C, Ground Floor, EG Mall, Servay Inanam, 88400 Kota Kinabalu, Sabah',
     openingHours: 'Daily, 11:00 AM – 8:00 PM',
-    phone: '019-885 1999',
+    phone: '+60 11-1091 1866',
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=bbq%20Chicken%20EG%20Mall%20Inanam&query_place_id=ChIJGYSPdQBtOzIRbQOQHt0tWpg',
   },
 ];

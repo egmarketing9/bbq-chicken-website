@@ -1031,12 +1031,14 @@ html:not(.js) .nav-menu {
 }
 
 .footer__list a,
+.footer__contact a,
 .footer__bottom a {
   color: #DDDDDD;
   transition: color var(--transition);
 }
 
 .footer__list a:hover,
+.footer__contact a:hover,
 .footer__bottom a:hover {
   color: var(--color-white);
   text-decoration: underline;
@@ -1047,6 +1049,11 @@ html:not(.js) .nav-menu {
 .footer__contact {
   display: grid;
   gap: 0.75rem;
+}
+
+/* Long email addresses may break onto a second line on small phones */
+.footer__contact dd {
+  overflow-wrap: anywhere;
 }
 
 .footer__contact dt {

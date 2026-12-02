@@ -27,13 +27,13 @@ export const socialLinks = {
   },
 
   instagram: {
-    label: '[PLACEHOLDER: Instagram account name]',
-    url: '[PLACEHOLDER: Instagram link]',
+    label: '@bb.q_eastmalaysiaofficial',
+    url: 'https://www.instagram.com/bb.q_eastmalaysiaofficial/',
   },
 
   tiktok: {
-    label: '[PLACEHOLDER: TikTok account name]',
-    url: '[PLACEHOLDER: TikTok link]',
+    label: '@bbqchickeneastmalaysia',
+    url: 'https://www.tiktok.com/@bbqchickeneastmalaysia',
   },
 };
 
@@ -48,11 +48,15 @@ export const socialLinks = {
    - A real phone number (e.g. '+60 88-123 456') becomes a
      tap-to-call link.
    - businessInquiries can be an email address or a phone number.
-   Note: the footer still shows its own placeholders for now.
+   - There is no single company phone number, so the Contact page
+     and the footer link to Our Outlets (each outlet's number is
+     in data/outlets-data.js).
+   Note: the footer on every page has the email typed directly in
+   its HTML. If the email changes, update it here AND in the
+   footer of all 8 pages.
    ===================================================== */
 
 export const contactInfo = {
-  email: '[PLACEHOLDER: email address]',
-  phone: '[PLACEHOLDER: phone number]',
-  businessInquiries: '[PLACEHOLDER: business inquiries contact]',
+  email: 'bb.qchickenoneplace@gmail.com',
+  businessInquiries: 'bb.qchickenoneplace@gmail.com',
 };
