@@ -48,8 +48,9 @@ function createDetail(labelText, value, { isPhone = false } = {}) {
   if (isPlaceholder(value)) {
     content.className = 'is-placeholder';
     content.textContent = value || `[PLACEHOLDER: ${labelText.toLowerCase()}]`;
-  } else if (isPhone) {
-    // Real number: make it tap-to-call (keep only digits and +)
+  } else if (isPhone && !String(value).includes('[TO CONFIRM')) {
+    // Real, confirmed number: make it tap-to-call (keep only digits and +).
+    // A number marked "[TO CONFIRM]" falls through to plain text below.
     const link = document.createElement('a');
     link.href = `tel:${value.replace(/[^\d+]/g, '')}`;
     link.textContent = value;
