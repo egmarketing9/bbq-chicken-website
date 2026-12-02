@@ -18,12 +18,12 @@
 export const socialLinks = {
   facebookEastMalaysia: {
     label: 'BB.Q Chicken East Malaysia',
-    url: '[PLACEHOLDER: Facebook page link]',
+    url: 'https://www.facebook.com/share/1AAAee1Vk2/',
   },
 
   facebookMalaysia: {
     label: 'BB.Q Chicken Malaysia',
-    url: '[PLACEHOLDER: Facebook page link]',
+    url: 'https://www.facebook.com/share/1JpachUB6w/',
   },
 
   instagram: {

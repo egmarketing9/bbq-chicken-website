@@ -16,9 +16,13 @@
    ===================================================== */
 
 import { promotions } from '../data/promotions-data.js';
+import { socialLinks } from '../data/site-data.js';
 
 const TIME_ZONE = 'Asia/Kuala_Lumpur';
-const EMPTY_MESSAGE = 'No promotions at the moment. Follow us on Facebook for the latest updates.';
+// Empty-state text; "Follow us on Facebook" links to the East Malaysia page (data/site-data.js)
+const EMPTY_TEXT_BEFORE = 'No promotions at the moment. ';
+const EMPTY_LINK_TEXT = 'Follow us on Facebook';
+const EMPTY_TEXT_AFTER = ' for the latest updates.';
 
 
 /* ---------- Date helpers ---------- */
@@ -121,7 +125,24 @@ function createPromotionCard(promo, { dateStyle } = {}) {
 function createEmptyState() {
   const box = document.createElement('p');
   box.className = 'empty-state';
-  box.textContent = EMPTY_MESSAGE;
+
+  const url = socialLinks.facebookEastMalaysia?.url;
+  if (typeof url === 'string' && /^https:\/\//i.test(url.trim())) {
+    // Real Facebook link: opens in a new tab
+    const link = document.createElement('a');
+    link.href = url.trim();
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.textContent = EMPTY_LINK_TEXT;
+    const newTabNote = document.createElement('span');
+    newTabNote.className = 'visually-hidden';
+    newTabNote.textContent = ' (opens in a new tab)';
+    link.append(newTabNote);
+    box.append(EMPTY_TEXT_BEFORE, link, EMPTY_TEXT_AFTER);
+  } else {
+    // No valid link yet: plain text only
+    box.textContent = EMPTY_TEXT_BEFORE + EMPTY_LINK_TEXT + EMPTY_TEXT_AFTER;
+  }
   return box;
 }
 
