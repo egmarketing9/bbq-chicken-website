@@ -414,6 +414,45 @@ With no active announcement, no bar is shown at all.
 **Fixing a typo** in a live announcement: just edit `message`. Keep the same `id` if it's a small fix; change
 the `id` if you want visitors who already closed it to see it again.
 
+### h. Banner photos (homepage hero and page banners)
+
+Every page starts with a dark banner (the homepage "hero" is the big one). Without a photo it shows the
+branded background: near-black with a soft red glow and a faint dot pattern. You can add a photo to any
+banner; it sits **under** the dark overlay, so the white text stays readable.
+
+| Page | Photo file (inside `public/images/banners/`) |
+|---|---|
+| Home (hero) | `home.jpg` |
+| About Us | `about.jpg` |
+| Our Menu | `menu.jpg` |
+| Promotions | `promotions.jpg` |
+| Our Outlets | `outlets.jpg` |
+| Contact Us | `contact.jpg` |
+| Privacy Policy | `privacy.jpg` |
+| Page Not Found (404) | `404.jpg` |
+
+**The photo:** landscape, **1920 px wide** (about 1920 × 1080), JPG quality about 75–80, **under ~400 KB**.
+Keep the important part in the **middle**: phones show a narrow slice of the centre, and the heading covers
+the middle of the photo, so busy details there are hidden anyway.
+
+**To switch a photo on** (e.g. for the About page):
+1. Save the photo as `public/images/banners/about.jpg` (create the `banners` folder if it doesn't exist).
+2. Open `public/css/style.css` and search for `Banner photos`. You will see one line per page:
+   ```css
+   /* .page-banner--about         { --banner-photo: url("../images/banners/about.jpg"); } */
+   ```
+3. Remove the `/*` at the start and the `*/` at the end of **that line only**:
+   ```css
+   .page-banner--about         { --banner-photo: url("../images/banners/about.jpg"); }
+   ```
+4. Save, then check the page in the emulator (`Ctrl+Shift+R`).
+
+Only switch a line on once the photo file is really there – otherwise the browser asks for a file that
+doesn't exist. **To remove a photo again**, put the `/*` and `*/` back.
+
+**Replacing a banner photo later:** browsers keep images for 7 days (see 4f), so save the new photo under a new
+name (e.g. `about-2.jpg`) and change the file name in that CSS line.
+
 ---
 
 ## 5. Contact form messages

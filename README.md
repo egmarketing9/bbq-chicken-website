@@ -42,8 +42,7 @@ Use **WebP** or a well-compressed **JPG** (quality about 75–80). A free tool s
 
 | Photo | File (inside `public/`) | Size | Aim for |
 |---|---|---|---|
-| Hero (homepage banner) | `images/hero/hero.jpg` | 1920 px wide | under ~400 KB |
-| Outlets page banner | `images/outlets/banner.jpg` | 1920 px wide | under ~400 KB |
+| Hero (homepage) and page banners | `images/banners/<page>.jpg`, e.g. `home.jpg`, `about.jpg` | 1920 px wide | under ~400 KB |
 | Menu cards | `images/menu/<item id>.jpg`, e.g. `golden-olive-chicken.jpg` | about 800×600 (4:3) | under ~200 KB |
 | Promotions | `images/promotions/<promotion id>.jpg` | about 800×600 (4:3) | under ~200 KB |
 | About gallery | `images/about/about-1.jpg` … `about-6.jpg` | about 800×600 (4:3) | under ~200 KB |
@@ -54,7 +53,7 @@ Keep these exact file names (lowercase, dashes, no spaces). If you use WebP, wri
 **How to switch a photo on:**
 - **Menu / promotions:** add the photo file to the folder, then in `public/data/menu-data.js` (or `promotions-data.js`) change `image: ''` to the path, e.g. `image: 'images/menu/golden-olive-chicken.jpg'`. Each menu item already notes its planned path.
 - **About gallery:** in `public/about.html`, remove the comment markers around that photo's `<img>` line (see the note above the gallery).
-- **Hero / outlets banner:** follow the instructions in the comment in `public/css/style.css` (search for `hero.jpg` or `banner.jpg`).
+- **Hero / page banners:** see MAINTENANCE.md → **4h. Banner photos** (one line to switch on in `public/css/style.css`).
 
 **Replacing a photo later:** give the new file a new name (e.g. `golden-olive-chicken-2.jpg`) and update the path. Visitors' browsers keep photos for 7 days, so a replacement with the same name may not show straight away.
 

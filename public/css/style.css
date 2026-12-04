@@ -391,19 +391,7 @@ html:not(.js) .nav-menu {
   color: var(--color-white);
   text-align: center;
   overflow: hidden;
-
-  /* PLACEHOLDER background: dark gradient until the hero photo is supplied.
-     When public/images/hero/hero.jpg exists, replace this line with:
-     background: var(--color-black) url("../images/hero/hero.jpg") center / cover no-repeat; */
-  background: linear-gradient(135deg, #2B2B2B 0%, var(--color-black) 55%, #3A0D10 100%);
-}
-
-/* Dark overlay so the white text is always readable */
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.55);
+  /* Background: see "Branded banner background" in section 18 (shared with the page banners) */
 }
 
 .hero__content {
@@ -423,15 +411,6 @@ html:not(.js) .nav-menu {
   max-width: 40ch;
   font-size: clamp(1rem, 1vw + 0.85rem, 1.375rem);
   color: rgba(255, 255, 255, 0.9);
-}
-
-/* Small label reminding us the background is temporary */
-.placeholder-tag {
-  position: absolute;
-  right: 0.75rem;
-  bottom: 0.75rem;
-  font-size: 0.75rem;
-  color: rgba(255, 255, 255, 0.7);
 }
 
 @media (min-width: 900px) {
@@ -1170,20 +1149,54 @@ html:not(.js) .nav-menu {
   color: var(--color-white);
   text-align: center;
   overflow: hidden;
-
-  /* PLACEHOLDER background: dark gradient until banner photos are supplied.
-     To use a photo on one page, add a second class to that page's banner, e.g.
-     <section class="page-banner page-banner--outlets"> and in this file:
-     .page-banner--outlets { background: var(--color-black) url("../images/outlets/banner.jpg") center / cover no-repeat; } */
-  background: linear-gradient(135deg, #2B2B2B 0%, var(--color-black) 55%, #3A0D10 100%);
 }
 
-/* Dark overlay so the white text is always readable */
+/* --- Branded banner background (homepage hero + every page banner) ---
+   Bottom to top:
+   1. the page's photo, if one is switched on below (otherwise a near-black gradient)
+   2. ::before – dark overlay (keeps the white text readable on any photo),
+      a soft BB.Q red glow from the top-right corner and a very faint dot pattern */
+.hero,
+.page-banner {
+  --banner-photo: none;
+  background:
+    var(--banner-photo) center / cover no-repeat,
+    linear-gradient(160deg, #222222 0%, var(--color-black) 60%);
+}
+
+.hero::before,
 .page-banner::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0.55);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(215, 25, 32, 0.38) 0%, rgba(215, 25, 32, 0.12) 30%, rgba(215, 25, 32, 0) 55%),
+    radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1.5px) 0 0 / 22px 22px,
+    rgba(0, 0, 0, 0.62);  /* strong enough for white text on a bright photo (WCAG AA) */
+}
+
+/* Banner photos: to switch one on, put the photo in public/images/banners/
+   (1920px wide, under ~400 KB) and remove the comment marks on that page's line.
+   Full steps: MAINTENANCE.md → 4h. Banner photos. */
+/* .hero                       { --banner-photo: url("../images/banners/home.jpg"); } */
+/* .page-banner--about         { --banner-photo: url("../images/banners/about.jpg"); } */
+/* .page-banner--menu          { --banner-photo: url("../images/banners/menu.jpg"); } */
+/* .page-banner--promotions    { --banner-photo: url("../images/banners/promotions.jpg"); } */
+/* .page-banner--outlets       { --banner-photo: url("../images/banners/outlets.jpg"); } */
+/* .page-banner--contact       { --banner-photo: url("../images/banners/contact.jpg"); } */
+/* .page-banner--privacy       { --banner-photo: url("../images/banners/privacy.jpg"); } */
+/* .page-banner--not-found     { --banner-photo: url("../images/banners/404.jpg"); } */
+
+/* Short red line under the banner heading (same as the section headings) */
+.hero__title::after,
+.page-banner__title::after {
+  content: "";
+  display: block;
+  width: 3.5rem;
+  height: 4px;
+  margin: 0.75rem auto 0;
+  background: var(--color-red);
+  border-radius: 2px;
 }
 
 .page-banner__content {
