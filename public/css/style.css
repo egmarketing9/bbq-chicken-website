@@ -2159,3 +2159,150 @@ html:not(.js) .outlet-photos {
 .announcement__close:hover {
   background: rgba(0, 0, 0, 0.15);
 }
+
+
+/* =====================================================
+   29. SCROLLING PHRASES / MARQUEE (homepage, js/marquee.js)
+   Phrases slide slowly from right to left in a seamless loop.
+   Fixed height (no jumping); the strip never makes the page
+   scroll sideways. Pauses while the mouse is over it. With
+   "reduce motion" switched on it stands still.
+   ===================================================== */
+.marquee {
+  position: relative;
+  height: 4rem;              /* 64px on phones */
+  background: var(--color-white);
+  overflow: hidden;
+}
+
+@media (min-width: 600px) {
+  .marquee {
+    height: 5.5rem;          /* 88px */
+  }
+}
+
+/* Without JavaScript the strip would stay empty, so hide it */
+html:not(.js) .marquee {
+  display: none;
+}
+
+.marquee__viewport {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  overflow: hidden;
+}
+
+.marquee__track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll var(--marquee-duration, 40s) linear infinite;
+  will-change: transform;
+}
+
+.marquee__group {
+  display: flex;
+  flex-shrink: 0;
+}
+
+/* Moves by exactly one group (the track holds two identical groups) */
+@keyframes marquee-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* Pause while the mouse is over the strip */
+.marquee:hover .marquee__track {
+  animation-play-state: paused;
+}
+
+.marquee__item {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: clamp(2rem, 3.2vw + 1rem, 3.5rem);   /* 32px phones → 56px desktop */
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+/* Small red dot after every phrase (also between the two groups, so the loop is seamless) */
+.marquee__item::after {
+  content: "";
+  flex-shrink: 0;
+  width: 0.22em;
+  height: 0.22em;
+  margin-inline: 0.6em;
+  background: var(--color-red);
+  border-radius: 50%;
+}
+
+/* The three styles, in turn */
+.marquee__item--outline {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--color-red);
+}
+
+/* Thinner outline on phones, where the text is smaller */
+@media (max-width: 599px) {
+  .marquee__item--outline {
+    -webkit-text-stroke-width: 1.5px;
+  }
+}
+
+@supports not (-webkit-text-stroke: 2px red) {
+  .marquee__item--outline {
+    color: var(--color-red);
+  }
+}
+
+.marquee__item--beige {
+  color: #9C9285;   /* grey-beige, 3:1 on white (large-text standard) */
+}
+
+.marquee__item--solid {
+  color: var(--color-black);
+}
+
+/* Reduced motion: no movement and no copies; the phrases stand still,
+   centred, and may wrap onto a second line on small screens */
+.marquee.is-static {
+  height: auto;
+  min-height: 4rem;
+  padding-block: 0.75rem;
+}
+
+.marquee.is-static .marquee__viewport {
+  justify-content: center;
+}
+
+.marquee.is-static .marquee__track {
+  width: auto;
+  animation: none;
+}
+
+.marquee.is-static .marquee__group {
+  flex-wrap: wrap;
+  justify-content: center;
+  flex-shrink: 1;
+  row-gap: 0.25rem;
+}
+
+.marquee.is-static .marquee__item {
+  font-size: clamp(1.375rem, 1.6vw + 0.9rem, 2.25rem);   /* smaller, so the 3 phrases stay compact */
+}
+
+/* No dots when standing still (lines may wrap, so a dot could end up alone at a line end) */
+.marquee.is-static .marquee__item::after {
+  display: none;
+}
+
+.marquee.is-static .marquee__group {
+  column-gap: 0.75em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee__track {
+    animation: none;
+  }
+}

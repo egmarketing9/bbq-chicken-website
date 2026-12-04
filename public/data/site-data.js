@@ -60,3 +60,21 @@ export const contactInfo = {
   email: 'bb.qchickenoneplace@gmail.com',
   businessInquiries: 'bb.qchickenoneplace@gmail.com',
 };
+
+
+/* =====================================================
+   SCROLLING PHRASES (homepage strip below the big banner)
+   -----------------------------------------------------
+   - Add, remove or reorder phrases; keep the quotes ' '
+     and the comma after each one.
+   - The styles take turns in this order: red outline,
+     grey-beige, bold black.
+   - Keep each phrase short (about 2–5 words).
+   - An empty list [] hides the strip.
+   ===================================================== */
+
+export const marqueePhrases = [
+  'Korean Fried Chicken',
+  'Crispy. Saucy. Korean.',
+  'Now in East Malaysia',
+];

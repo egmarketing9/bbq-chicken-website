@@ -91,6 +91,17 @@
 
     </section>
 
+    <!-- ========== SCROLLING PHRASES ==========
+         Filled by js/marquee.js from marqueePhrases in data/site-data.js.
+         Screen readers get the phrases once from the hidden list; the moving
+         strip is decoration (aria-hidden). Hidden when JavaScript is off. -->
+    <section class="marquee" aria-label="BB.Q Chicken highlights" data-marquee>
+      <ul class="visually-hidden" data-marquee-text></ul>
+      <div class="marquee__viewport" aria-hidden="true" data-marquee-viewport>
+        <div class="marquee__track" data-marquee-track></div>
+      </div>
+    </section>
+
     <!-- ========== WELCOME ========== -->
     <section class="section welcome" aria-labelledby="welcome-title">
       <div class="container welcome__inner">
@@ -288,5 +299,6 @@
   <script type="module" src="js/promotions.js"></script>
   <script type="module" src="js/outlets.js"></script>
   <script type="module" src="js/menu.js"></script>
+  <script type="module" src="js/marquee.js"></script>
 </body>
 </html>
