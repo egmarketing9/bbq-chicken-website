@@ -33,3 +33,6 @@ desktop.ini
 
 # --- Editor settings ---
 .vscode/
+
+# --- Original (full-size) photos: kept locally, never uploaded ---
+originals/

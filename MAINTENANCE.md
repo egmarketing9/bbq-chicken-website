@@ -258,7 +258,9 @@ A real outlet from the file, before and after (the "after" values are **examples
   quotes of `mapsUrl`. It must start with `https://`. While `mapsUrl` is empty `''`, the "Get Directions"
   button opens a Google Maps search instead.
 - `state` must be exactly `'Sarawak'` or `'Sabah'` – that decides which group it appears in on the Outlets page.
-- The order in the file is the order on the website.
+- The order in the file is the order on the website (outlet cards **and** the photo strip).
+- `image`: the outlet's photo for the strip at the top of the Outlets page, e.g.
+  `image: 'images/outlets/bintang-megamall-miri.jpg'`. See **4e → Outlet photos** below.
 
 ### d. Social media links and contact details
 
@@ -302,6 +304,37 @@ first box and the new text in the second, then click **Replace All**. Check the 
 See **[Adding photos](README.md#adding-photos)** in the README: sizes, file names and how to switch each photo on.
 Short version: put the file in the right `public/images/…` folder, then change `image: ''` in the data file
 (menu, promotions) or remove the comment markers in the HTML (About gallery).
+
+**Outlet photos** (the strip of 4 photos at the top of the Outlets page; the outlet cards have no photos)
+
+| | |
+|---|---|
+| Shape and size | **4:3 landscape, 800 × 600 px** (anything else is cropped to fit) |
+| Format | **JPG**, under **150 KB** (quality about 80) |
+| File name | the outlet's `id`, e.g. `bintang-megamall-miri.jpg` |
+| Folder | `public/images/outlets/` |
+
+To **replace** a photo:
+1. Keep the full-size original in `originals/outlets/` on your laptop. This folder is never uploaded to
+   GitHub (it is in `.gitignore`).
+2. Make the 800 × 600 version: in the Windows **Photos** app → **Edit** → **Crop** → aspect ratio **4:3**,
+   then **Resize** to 800 × 600 and save as JPG. Any image editor works – just keep 4:3 and do not stretch.
+3. Save it over the old file in `public/images/outlets/` with **exactly the same file name**.
+4. Check that it is under 150 KB (right-click → **Properties**).
+
+To **add** a photo for an outlet that has none (or a new outlet):
+1. Steps 1–4 above, naming the file after the outlet's `id`.
+2. In `public/data/outlets-data.js`, set that outlet's `image`:
+   ```js
+       image: 'images/outlets/eg-mall-inanam.jpg',
+   ```
+   While `image` is empty `''`, the strip shows a light grey tile with the outlet's name.
+
+The photo's alt text (for screen readers) and the name label are added automatically from the outlet's `name`.
+
+**Browsers keep images for 7 days** (see the note below): after replacing a photo with the same file name, some
+visitors may see the old one for a while. To show it immediately, save it under a new name (e.g.
+`eg-mall-inanam-2.jpg`) and update `image` to match.
 
 ### f. Logo and favicon
 

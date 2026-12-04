@@ -21,6 +21,9 @@
    - openingHours: e.g. 'Daily, 10:00 am – 10:00 pm'
    - phone:        outlet phone number
    - mapsUrl:      Google Maps link ('' if not available yet)
+   - image:        outlet photo for the strip at the top of the Outlets page,
+                   e.g. 'images/outlets/<id>.jpg' (4:3, 800×600 JPG, under 150 KB).
+                   Use '' while there is no photo: a grey tile with the name is shown.
    ===================================================== */
 
 export const outlets = [
@@ -34,6 +37,7 @@ export const outlets = [
     openingHours: 'Daily, 10:00 AM – 10:00 PM',
     phone: '+60 11-5588 1657',
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=BBQ%20Chicken%20Bintang%20Megamall&query_place_id=ChIJ2zlCVMdPHzIRkBoz2pyDQi4',
+    image: 'images/outlets/bintang-megamall-miri.jpg',
   },
   {
     id: 'miri-times-square',
@@ -45,6 +49,7 @@ export const outlets = [
     openingHours: 'Daily, 10:00 AM – 10:00 PM',
     phone: '+60 11-1076 8633',
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=BBQ%20Chicken%20Miri%20Times%20Square&query_place_id=ChIJRY8WOttJHzIRWs2pXapHVzI',
+    image: 'images/outlets/miri-times-square.jpg',
   },
   {
     id: 'center-point-sabah',
@@ -56,6 +61,7 @@ export const outlets = [
     openingHours: 'Daily, 11:00 AM – 9:00 PM',
     phone: '+60 11-1070 3995',
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=bb.q%20Chicken%20Center%20Point%20Sabah&query_place_id=ChIJ2wFOLTxpOzIRr79yv_Xh3x0',
+    image: 'images/outlets/center-point-sabah.jpg',
   },
   {
     id: 'eg-mall-inanam',
@@ -67,5 +73,6 @@ export const outlets = [
     openingHours: 'Daily, 11:00 AM – 8:00 PM',
     phone: '+60 11-1091 1866',
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=bbq%20Chicken%20EG%20Mall%20Inanam&query_place_id=ChIJGYSPdQBtOzIRbQOQHt0tWpg',
+    image: 'images/outlets/eg-mall-inanam.jpg',
   },
 ];

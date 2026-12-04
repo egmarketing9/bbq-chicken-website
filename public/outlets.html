@@ -96,6 +96,11 @@
     <div class="section section--gray outlets-page">
       <div class="container">
 
+        <!-- Outlet photos: one strip of 4, filled by js/outlets.js from the image field in
+             data/outlets-data.js. Each photo jumps to that outlet's card below.
+             Hidden when JavaScript is off (the cards need it too). -->
+        <ul class="outlet-photos" data-outlet-photos aria-label="Outlet photos"></ul>
+
         <!-- Sarawak: filled by js/outlets.js (only outlets with state: 'Sarawak' in data/outlets-data.js) -->
         <section class="outlets-group" aria-labelledby="sarawak-title">
           <h2 class="section__title outlets-group__title" data-reveal id="sarawak-title">Sarawak</h2>

@@ -7,6 +7,8 @@
    Add a box with data-outlets; this script fills it:
      <div data-outlets></div>                      (all outlets)
      <div data-outlets data-state="Sabah"></div>   (one state only)
+   Photo strip (outlets.html): <ul data-outlet-photos></ul> gets one
+   photo per outlet (image field), each linking to that outlet's card.
    ===================================================== */
 
 import { outlets } from '../data/outlets-data.js';
@@ -66,6 +68,7 @@ function createDetail(labelText, value, { isPhone = false } = {}) {
 function createOutletCard(outlet) {
   const card = document.createElement('li');
   card.className = 'outlet-card';
+  card.id = `outlet-${outlet.id}`;  // target of the photo strip links
 
   const state = document.createElement('span');
   state.className = 'outlet-card__state';
@@ -116,4 +119,43 @@ document.querySelectorAll('[data-outlets]').forEach((container) => {
   // Optional data-state="..." shows only that state's outlets
   const { state } = container.dataset;
   renderOutlets(container, state ? getOutletsByState(state) : outlets);
+});
+
+
+/* ---------- Photo strip (outlets.html) ---------- */
+
+// One tile: the photo (or a grey tile with the name if there is no photo yet),
+// linking to the outlet's card further down the page
+function createPhotoTile(outlet) {
+  const item = document.createElement('li');
+
+  const link = document.createElement('a');
+  link.className = 'outlet-photo';
+  link.href = `#outlet-${outlet.id}`;
+
+  const name = document.createElement('span');
+  name.className = 'outlet-photo__name';
+  name.textContent = outlet.name;
+
+  if (typeof outlet.image === 'string' && outlet.image.trim() !== '') {
+    const img = document.createElement('img');
+    img.src = outlet.image.trim();
+    img.alt = `BB.Q Chicken shopfront at ${outlet.name}`;
+    img.width = 800;   // real size of the file: keeps the space reserved (no jumping)
+    img.height = 600;
+    img.decoding = 'async';
+    // The alt text already names the outlet, so screen readers skip the label
+    name.setAttribute('aria-hidden', 'true');
+    link.append(img, name);
+  } else {
+    link.classList.add('outlet-photo--empty');
+    link.append(name);
+  }
+
+  item.append(link);
+  return item;
+}
+
+document.querySelectorAll('[data-outlet-photos]').forEach((strip) => {
+  strip.replaceChildren(...outlets.map(createPhotoTile));
 });
