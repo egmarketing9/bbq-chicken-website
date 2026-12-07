@@ -106,9 +106,15 @@
     <section class="section welcome" aria-labelledby="welcome-title">
       <div class="container welcome__inner">
 
-        <!-- Placeholder until an approved restaurant photo is supplied -->
-        <div class="img-frame welcome__media" aria-hidden="true" data-reveal>
-          <span class="img-frame__label">[PLACEHOLDER: restaurant photo]</span>
+        <!-- Outlet photo slideshow. Only the FIRST outlet photo is written here (it also shows
+             without JavaScript); js/welcome-slideshow.js adds the others from the image field in
+             data/outlets-data.js (same order as the Outlets page). If the first outlet's photo
+             changes, the script corrects this one automatically. -->
+        <div class="welcome__media slideshow" data-slideshow data-reveal>
+          <div class="slideshow__slide is-active">
+            <img src="images/outlets/bintang-megamall-miri.jpg" alt="BB.Q Chicken outlet at Bintang Megamall Miri" width="800" height="600" loading="lazy" decoding="async">
+            <span class="slideshow__label" aria-hidden="true">Bintang Megamall Miri</span>
+          </div>
         </div>
 
         <div class="welcome__text" data-reveal>
@@ -300,5 +306,6 @@
   <script type="module" src="js/outlets.js"></script>
   <script type="module" src="js/menu.js"></script>
   <script type="module" src="js/marquee.js"></script>
+  <script type="module" src="js/welcome-slideshow.js"></script>
 </body>
 </html>
