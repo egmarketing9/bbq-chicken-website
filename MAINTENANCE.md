@@ -414,15 +414,25 @@ With no active announcement, no bar is shown at all.
 **Fixing a typo** in a live announcement: just edit `message`. Keep the same `id` if it's a small fix; change
 the `id` if you want visitors who already closed it to see it again.
 
-### h. Banner photos (homepage hero and page banners)
+### h. Homepage hero photo and page banner photos
 
-Every page starts with a dark banner (the homepage "hero" is the big one). Without a photo it shows the
+**Homepage hero photo.** The homepage starts with one wide photo (2:1, e.g. 1774 × 887) that already contains
+the BB.Q logo and slogan, so no text is placed on top of it. It comes in two sizes in `public/images/hero/`:
+`hero-feast-1774.jpg` (computers) and `hero-feast-960.jpg` (phones); the browser picks the right one.
+To change it:
+1. Make both sizes of the new photo, keeping the 2:1 shape, JPG quality about 80, the large one under ~400 KB.
+   Use **new file names** (e.g. `hero-feast-2-1774.jpg`), because browsers keep images for 7 days.
+2. In `public/index.html`, search for `hero__image` and change the file names in `src` and `srcset`
+   (and `width`/`height` if the large file has a different size).
+3. Update the `alt` text so it describes the new photo (including any words written on it).
+4. Check in the emulator (`Ctrl+Shift+R`) on a computer and a phone.
+
+**Page banners.** Every other page starts with a dark banner. Without a photo it shows the
 branded background: near-black with a soft red glow and a faint dot pattern. You can add a photo to any
 banner; it sits **under** the dark overlay, so the white text stays readable.
 
 | Page | Photo file (inside `public/images/banners/`) |
 |---|---|
-| Home (hero) | `home.jpg` |
 | About Us | `about.jpg` |
 | Our Menu | `menu.jpg` |
 | Promotions | `promotions.jpg` |

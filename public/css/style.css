@@ -381,41 +381,41 @@ html:not(.js) .nav-menu {
 /* =====================================================
    7. HERO
    ===================================================== */
-.hero {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 65vh;
-  padding-block: 4rem;
-  color: var(--color-white);
-  text-align: center;
-  overflow: hidden;
-  /* Background: see "Branded banner background" in section 18 (shared with the page banners) */
+/* The photo: full width at its own 2:1 shape (width/height in the HTML
+   reserve the space, so nothing jumps while it loads). No overlay, no text on top. */
+.hero__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--color-black); /* shows for a moment while the photo loads */
 }
 
-.hero__content {
-  position: relative; /* sits above the overlay */
+/* Slim black band under the photo: subtitle + button */
+.hero__intro {
+  background: var(--color-black);
+  color: var(--color-white);
+  text-align: center;
+  padding-block: 1.75rem;
+}
+
+.hero__intro-inner {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.25rem;
-}
-
-.hero__title {
-  max-width: 18ch;
-  font-size: clamp(2rem, 5vw + 1rem, 3.75rem);
+  gap: 1rem;
 }
 
 .hero__subtitle {
   max-width: 40ch;
-  font-size: clamp(1rem, 1vw + 0.85rem, 1.375rem);
+  font-size: clamp(1rem, 1vw + 0.85rem, 1.25rem);
   color: rgba(255, 255, 255, 0.9);
 }
 
-@media (min-width: 900px) {
-  .hero {
-    min-height: 85vh;
+@media (min-width: 768px) {
+  .hero__intro-inner {
+    flex-direction: row;
+    justify-content: center;
+    gap: 2rem;
   }
 }
 
@@ -444,7 +444,7 @@ html:not(.js) .nav-menu {
   box-shadow: 0 6px 16px rgba(215, 25, 32, 0.4);
 }
 
-/* White focus ring stands out on the dark hero */
+/* White focus ring stands out on the black band under the hero photo */
 .hero .btn:focus-visible {
   outline: 3px solid var(--color-white);
   outline-offset: 4px;
@@ -1177,7 +1177,7 @@ html:not(.js) .nav-menu {
 
 /* =====================================================
    18. PAGE BANNER (reusable on every inner page)
-   A shorter version of the homepage hero, no button.
+   Dark heading banner at the top of every inner page.
    ~30vh on phones, ~40vh from 900px.
    ===================================================== */
 .page-banner {
@@ -1192,12 +1192,11 @@ html:not(.js) .nav-menu {
   overflow: hidden;
 }
 
-/* --- Branded banner background (homepage hero + every page banner) ---
+/* --- Branded banner background (every page banner) ---
    Bottom to top:
    1. the page's photo, if one is switched on below (otherwise a near-black gradient)
    2. ::before – dark overlay (keeps the white text readable on any photo),
       a soft BB.Q red glow from the top-right corner and a very faint dot pattern */
-.hero,
 .page-banner {
   --banner-photo: none;
   background:
@@ -1205,7 +1204,6 @@ html:not(.js) .nav-menu {
     linear-gradient(160deg, #222222 0%, var(--color-black) 60%);
 }
 
-.hero::before,
 .page-banner::before {
   content: "";
   position: absolute;
@@ -1219,7 +1217,6 @@ html:not(.js) .nav-menu {
 /* Banner photos: to switch one on, put the photo in public/images/banners/
    (1920px wide, under ~400 KB) and remove the comment marks on that page's line.
    Full steps: MAINTENANCE.md → 4h. Banner photos. */
-/* .hero                       { --banner-photo: url("../images/banners/home.jpg"); } */
 /* .page-banner--about         { --banner-photo: url("../images/banners/about.jpg"); } */
 /* .page-banner--menu          { --banner-photo: url("../images/banners/menu.jpg"); } */
 /* .page-banner--promotions    { --banner-photo: url("../images/banners/promotions.jpg"); } */
@@ -1229,7 +1226,6 @@ html:not(.js) .nav-menu {
 /* .page-banner--not-found     { --banner-photo: url("../images/banners/404.jpg"); } */
 
 /* Short red line under the banner heading (same as the section headings) */
-.hero__title::after,
 .page-banner__title::after {
   content: "";
   display: block;

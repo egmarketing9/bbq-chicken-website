@@ -17,7 +17,7 @@
   <meta property="og:image" content="https://bbq-chicken-website.web.app/images/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="BB.Q Chicken East Malaysia">
+  <meta property="og:image:alt" content="BB.Q Chicken: Korea's Finest Fried Chicken, with plates of fried chicken and tteokbokki">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="BB.Q Chicken East Malaysia | Korean Fried Chicken">
   <meta name="twitter:description" content="Discover the irresistible flavors of BB.Q Chicken East Malaysia. Experience the taste of Korean fried chicken.">
@@ -81,14 +81,26 @@
 
   <main id="main" tabindex="-1">
 
-    <!-- ========== HERO ========== -->
+    <!-- ========== HERO ==========
+         The photo already contains the BB.Q logo and slogan, so there is no text
+         on top of it. The <h1> is hidden on screen but read by screen readers and
+         search engines. Phones get the 960px copy, larger screens the 1774px one.
+         To change the photo: MAINTENANCE.md → 4h. -->
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero__content container">
-        <h1 class="hero__title" id="hero-title">Experience the Taste of Korean Fried Chicken</h1>
-        <p class="hero__subtitle">Discover the irresistible flavors of BB.Q Chicken East Malaysia.</p>
-        <a class="btn btn--primary" href="menu.html">Explore Our Menu</a>
+      <h1 class="visually-hidden" id="hero-title">Experience the Taste of Korean Fried Chicken</h1>
+      <img class="hero__image"
+           src="images/hero/hero-feast-1774.jpg"
+           srcset="images/hero/hero-feast-960.jpg 960w, images/hero/hero-feast-1774.jpg 1774w"
+           sizes="100vw"
+           width="1774" height="887"
+           fetchpriority="high" decoding="async"
+           alt="BB.Q Chicken: Korea's Finest Fried Chicken, with plates of fried chicken and tteokbokki">
+      <div class="hero__intro">
+        <div class="container hero__intro-inner">
+          <p class="hero__subtitle">Discover the irresistible flavors of BB.Q Chicken East Malaysia.</p>
+          <a class="btn btn--primary" href="menu.html">Explore Our Menu</a>
+        </div>
       </div>
-
     </section>
 
     <!-- ========== SCROLLING PHRASES ==========
@@ -109,10 +121,11 @@
         <!-- Outlet photo slideshow. Only the FIRST outlet photo is written here (it also shows
              without JavaScript); js/welcome-slideshow.js adds the others from the image field in
              data/outlets-data.js (same order as the Outlets page). If the first outlet's photo
-             changes, the script corrects this one automatically. -->
+             changes, the script corrects this one automatically. Not lazy-loaded: on phones it is
+             already visible on the first screen, just under the short hero photo. -->
         <div class="welcome__media slideshow" data-slideshow data-reveal>
           <div class="slideshow__slide is-active">
-            <img src="images/outlets/bintang-megamall-miri.jpg" alt="BB.Q Chicken outlet at Bintang Megamall Miri" width="800" height="600" loading="lazy" decoding="async">
+            <img src="images/outlets/bintang-megamall-miri.jpg" alt="BB.Q Chicken outlet at Bintang Megamall Miri" width="800" height="600" decoding="async">
             <span class="slideshow__label" aria-hidden="true">Bintang Megamall Miri</span>
           </div>
         </div>

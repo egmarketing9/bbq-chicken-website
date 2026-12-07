@@ -42,7 +42,8 @@ Use **WebP** or a well-compressed **JPG** (quality about 75–80). A free tool s
 
 | Photo | File (inside `public/`) | Size | Aim for |
 |---|---|---|---|
-| Hero (homepage) and page banners | `images/banners/<page>.jpg`, e.g. `home.jpg`, `about.jpg` | 1920 px wide | under ~400 KB |
+| Hero (homepage) | `images/hero/hero-feast-1774.jpg` + `hero-feast-960.jpg` (see MAINTENANCE.md → 4h) | 2:1, large copy up to 1920 px wide | under ~400 KB |
+| Page banners | `images/banners/<page>.jpg`, e.g. `about.jpg` | 1920 px wide | under ~400 KB |
 | Menu cards | `images/menu/<item id>.jpg`, e.g. `golden-olive-chicken.jpg` | about 800×600 (4:3) | under ~200 KB |
 | Promotions | `images/promotions/<promotion id>.jpg` | about 800×600 (4:3) | under ~200 KB |
 | About gallery | `images/about/about-1.jpg` … `about-6.jpg` | about 800×600 (4:3) | under ~200 KB |
@@ -65,7 +66,7 @@ Keep these exact file names (lowercase, dashes, no spaces). If you use WebP, wri
 - [x] Connect the contact form (Firestore)
 - [ ] Add the company as an Owner of the Firebase project
 - [ ] Connect the company domain
-- [ ] Add a 1200×630 sharing image at `public/images/og-image.jpg`
+- [x] Add a 1200×630 sharing image at `public/images/og-image.jpg`
 - [ ] Update `og:url`, `og:image` and `twitter:image` to the final domain (all pages)
 - [x] Favicon: done with a temporary crop of the chicken icon (`public/images/logo/favicon-32.png`, `favicon-192.png`, `apple-touch-icon.png`) – replace it with an official icon file if the company provides one
 - [ ] Ask the company for transparent PNG/SVG, white and horizontal logo versions
