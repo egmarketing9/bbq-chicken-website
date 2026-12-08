@@ -418,12 +418,16 @@ the `id` if you want visitors who already closed it to see it again.
 
 **Homepage hero photo.** The homepage starts with one wide photo (2:1, e.g. 1774 × 887) that already contains
 the BB.Q logo and slogan, so no text is placed on top of it. It comes in two sizes in `public/images/hero/`:
-`hero-feast-1774.jpg` (computers) and `hero-feast-960.jpg` (phones); the browser picks the right one.
+`hero-feast-1774.jpg` (computers) and `hero-feast-960.jpg` (tablets); the browser picks the right one.
+Phones (screens below 600px) get a taller **4:3 crop**, `hero-feast-mobile.jpg` (900 × 675), cut so the
+logo and slogan stay whole with a small margin on both sides.
 To change it:
-1. Make both sizes of the new photo, keeping the 2:1 shape, JPG quality about 80, the large one under ~400 KB.
+1. Make both sizes of the new photo, keeping the 2:1 shape, JPG quality about 80, the large one under ~400 KB,
+   plus a phone version (4:3 or square, about 900 px wide, under ~250 KB) that keeps the logo and slogan whole.
    Use **new file names** (e.g. `hero-feast-2-1774.jpg`), because browsers keep images for 7 days.
 2. In `public/index.html`, search for `hero__image` and change the file names in `src` and `srcset`
-   (and `width`/`height` if the large file has a different size).
+   (and `width`/`height` if the large file has a different size). The phone file is on the `<source>`
+   line just above it: change its file name there too (and its `width`/`height` if the shape changes).
 3. Update the `alt` text so it describes the new photo (including any words written on it).
 4. Check in the emulator (`Ctrl+Shift+R`) on a computer and a phone.
 

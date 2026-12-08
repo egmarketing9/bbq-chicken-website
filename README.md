@@ -70,4 +70,5 @@ Keep these exact file names (lowercase, dashes, no spaces). If you use WebP, wri
 - [ ] Update `og:url`, `og:image` and `twitter:image` to the final domain (all pages)
 - [x] Favicon: done with a temporary crop of the chicken icon (`public/images/logo/favicon-32.png`, `favicon-192.png`, `apple-touch-icon.png`) – replace it with an official icon file if the company provides one
 - [ ] Ask the company for transparent PNG/SVG, white and horizontal logo versions
+- [ ] Ask the designer for a square (1:1) phone version of the hero banner
 - [ ] Consider self-hosting Google Fonts (faster first display; Google Fonts could then be removed from the CSP and the privacy policy)

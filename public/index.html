@@ -84,17 +84,23 @@
     <!-- ========== HERO ==========
          The photo already contains the BB.Q logo and slogan, so there is no text
          on top of it. The <h1> is hidden on screen but read by screen readers and
-         search engines. Phones get the 960px copy, larger screens the 1774px one.
-         To change the photo: MAINTENANCE.md → 4h. -->
+         search engines. Screens below 600px get a taller 4:3 crop (hero-feast-mobile.jpg,
+         the logo and slogan kept whole); from 600px the wide 2:1 photo, 960px or 1774px
+         copy as needed. To change the photo: MAINTENANCE.md → 4h. -->
     <section class="hero" aria-labelledby="hero-title">
       <h1 class="visually-hidden" id="hero-title">Experience the Taste of Korean Fried Chicken</h1>
-      <img class="hero__image"
-           src="images/hero/hero-feast-1774.jpg"
-           srcset="images/hero/hero-feast-960.jpg 960w, images/hero/hero-feast-1774.jpg 1774w"
-           sizes="100vw"
-           width="1774" height="887"
-           fetchpriority="high" decoding="async"
-           alt="BB.Q Chicken: Korea's Finest Fried Chicken, with plates of fried chicken and tteokbokki">
+      <picture>
+        <source media="(max-width: 599px)"
+                srcset="images/hero/hero-feast-mobile.jpg"
+                width="900" height="675">
+        <img class="hero__image"
+             src="images/hero/hero-feast-1774.jpg"
+             srcset="images/hero/hero-feast-960.jpg 960w, images/hero/hero-feast-1774.jpg 1774w"
+             sizes="100vw"
+             width="1774" height="887"
+             fetchpriority="high" decoding="async"
+             alt="BB.Q Chicken: Korea's Finest Fried Chicken, with plates of fried chicken and tteokbokki">
+      </picture>
       <div class="hero__intro">
         <div class="container hero__intro-inner">
           <p class="hero__subtitle">Discover the irresistible flavors of BB.Q Chicken East Malaysia.</p>

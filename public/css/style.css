@@ -383,6 +383,11 @@ html:not(.js) .nav-menu {
    ===================================================== */
 /* The photo: full width at its own 2:1 shape (width/height in the HTML
    reserve the space, so nothing jumps while it loads). No overlay, no text on top. */
+/* <picture> holds the phone and computer versions; block = no stray gap under the photo */
+.hero picture {
+  display: block;
+}
+
 .hero__image {
   display: block;
   width: 100%;
