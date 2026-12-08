@@ -57,8 +57,8 @@ export const socialLinks = {
    ===================================================== */
 
 export const contactInfo = {
-  email: 'bb.qchickenoneplace@gmail.com',
-  businessInquiries: 'bb.qchickenoneplace@gmail.com',
+  email: 'nigelgkt@egmcorporate.com',
+  businessInquiries: 'nigelgkt@egmcorporate.com',
 };
 
 
