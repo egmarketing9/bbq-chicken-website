@@ -258,8 +258,8 @@ A real outlet from the file, before and after (the "after" values are **examples
   quotes of `mapsUrl`. It must start with `https://`. While `mapsUrl` is empty `''`, the "Get Directions"
   button opens a Google Maps search instead.
 - `state` must be exactly `'Sarawak'` or `'Sabah'` – that decides which group it appears in on the Outlets page.
-- The order in the file is the order on the website (outlet cards **and** the photo strip).
-- `image`: the outlet's photo for the strip at the top of the Outlets page, e.g.
+- The order in the file is the order on the website (outlet cards, the Our Outlets banner photos and the homepage slideshow).
+- `image`: the outlet's photo for the Our Outlets banner and the homepage slideshow, e.g.
   `image: 'images/outlets/bintang-megamall-miri.jpg'`. See **4e → Outlet photos** below.
 
 ### d. Social media links and contact details
@@ -305,7 +305,8 @@ See **[Adding photos](README.md#adding-photos)** in the README: sizes, file name
 Short version: put the file in the right `public/images/…` folder, then change `image: ''` in the data file
 (menu, promotions) or remove the comment markers in the HTML (About gallery).
 
-**Outlet photos** (the strip of 4 photos at the top of the Outlets page; the outlet cards have no photos)
+**Outlet photos** (the background of the Our Outlets banner, side by side under a dark overlay, and the homepage
+Welcome slideshow; the outlet cards have no photos)
 
 | | |
 |---|---|
@@ -328,9 +329,10 @@ To **add** a photo for an outlet that has none (or a new outlet):
    ```js
        image: 'images/outlets/eg-mall-inanam.jpg',
    ```
-   While `image` is empty `''`, the strip shows a light grey tile with the outlet's name.
+   While `image` is empty `''`, the banner shows a dark tile in its place and the slideshow skips that outlet.
 
-The photo's alt text (for screen readers) and the name label are added automatically from the outlet's `name`.
+In the slideshow, the photo's alt text (for screen readers) and the name label are added automatically from the
+outlet's `name`. In the banner the photos are decoration only (no labels, hidden from screen readers).
 
 **Browsers keep images for 7 days** (see the note below): after replacing a photo with the same file name, some
 visitors may see the old one for a while. To show it immediately, save it under a new name (e.g.
@@ -440,7 +442,7 @@ banner; it sits **under** the dark overlay, so the white text stays readable.
 | About Us | `about.jpg` |
 | Our Menu | `menu.jpg` |
 | Promotions | `promotions.jpg` |
-| Our Outlets | `outlets.jpg` |
+| Our Outlets | none needed: it uses the 4 outlet photos automatically (see 4e) |
 | Contact Us | `contact.jpg` |
 | Privacy Policy | `privacy.jpg` |
 | Page Not Found (404) | `404.jpg` |

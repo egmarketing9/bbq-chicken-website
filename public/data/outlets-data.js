@@ -21,9 +21,10 @@
    - openingHours: e.g. 'Daily, 10:00 am – 10:00 pm'
    - phone:        outlet phone number
    - mapsUrl:      Google Maps link ('' if not available yet)
-   - image:        outlet photo for the strip at the top of the Outlets page,
-                   e.g. 'images/outlets/<id>.jpg' (4:3, 800×600 JPG, under 150 KB).
-                   Use '' while there is no photo: a grey tile with the name is shown.
+   - image:        outlet photo, used in the Our Outlets page banner and the homepage
+                   Welcome slideshow, e.g. 'images/outlets/<id>.jpg' (4:3, 800×600 JPG,
+                   under 150 KB). Use '' while there is no photo: the banner shows a dark
+                   tile and the slideshow skips that outlet.
    ===================================================== */
 
 export const outlets = [

@@ -38,6 +38,10 @@
   <link rel="modulepreload" href="data/site-data.js">
   <script type="module" src="js/announcement.js" blocking="render"></script>
 
+  <!-- Outlet cards and banner photos: fetched early so the banner photos appear quickly -->
+  <link rel="modulepreload" href="js/outlets.js">
+  <link rel="modulepreload" href="data/outlets-data.js">
+
   <!-- Google Fonts: Poppins (headings) and Noto Sans (body), with font-display: swap -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -83,6 +87,10 @@
 
     <!-- ========== PAGE BANNER ========== -->
     <section class="page-banner page-banner--outlets" aria-labelledby="page-title">
+      <!-- Background: the 4 outlet photos, added by js/outlets.js from the image field in
+           data/outlets-data.js (4 columns, 2 x 2 on phones). Decoration only, so hidden
+           from screen readers. Without JavaScript the plain dark banner shows. -->
+      <div class="page-banner__photos" aria-hidden="true" data-outlet-banner></div>
       <div class="page-banner__content container">
         <h1 class="page-banner__title" id="page-title">Our Outlets</h1>
         <p class="page-banner__subtitle">Find a BB.Q Chicken near you in Sarawak and Sabah.</p>
@@ -93,11 +101,6 @@
     <!-- ========== OUTLETS BY STATE ========== -->
     <div class="section section--gray outlets-page">
       <div class="container">
-
-        <!-- Outlet photos: one strip of 4, filled by js/outlets.js from the image field in
-             data/outlets-data.js. Each photo jumps to that outlet's card below.
-             Hidden when JavaScript is off (the cards need it too). -->
-        <ul class="outlet-photos" data-outlet-photos aria-label="Outlet photos"></ul>
 
         <!-- Sarawak: filled by js/outlets.js (only outlets with state: 'Sarawak' in data/outlets-data.js) -->
         <section class="outlets-group" aria-labelledby="sarawak-title">
