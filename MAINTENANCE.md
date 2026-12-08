@@ -473,8 +473,20 @@ name (e.g. `about-2.jpg`) and change the file name in that CSS line.
 
 ## 5. Contact form messages
 
-Messages sent through the Contact page are saved in Firebase. **No email is sent** when a message arrives,
-so check regularly.
+Every message sent through the Contact page is **saved in Firebase** (Firestore) **and emailed** to the staff
+inbox through **Web3Forms**, a free form-to-email service.
+
+**Enquiry emails**
+- They go to the address chosen in the Web3Forms dashboard, currently **nigelgkt@egmcorporate.com**.
+- Subject: "New website enquiry: <inquiry type> from <name>". Click **Reply** to answer the customer directly.
+- **To change the recipient:** log in at https://web3forms.com → dashboard → **Linked Emails** → add the new
+  address and confirm it from the verification email → open the form's **Settings** and choose the new address.
+  No website change is needed.
+- **Free plan limit: 250 submissions a month.** After that, emails stop until the next month, but messages are
+  still saved in Firebase. So check Firebase from time to time too (below), especially in busy months.
+- The **access key** is in `public/js/web3forms-config.js`. It is public by design (it can only send messages
+  to our inbox), so it is fine on the website and in GitHub. To use a different key, change only that file.
+- If the email fails, the visitor still sees "Thank you": the message is safe in Firebase.
 
 **To read messages:**
 1. Open https://console.firebase.google.com/project/bbq-chicken-website

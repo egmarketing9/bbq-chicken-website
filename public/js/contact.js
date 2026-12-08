@@ -5,11 +5,13 @@
    3. Form checking (validation) and error messages
    4. Spam protection (honeypot + 3-second minimum)
    5. Sending: ONE function, submitInquiry(data)
-      saves to Firestore (inquiries collection).
+      saves to Firestore (inquiries collection), then
+      emails a copy to the staff inbox through Web3Forms.
    ===================================================== */
 
 import { contactInfo } from '../data/site-data.js';
 import { outlets } from '../data/outlets-data.js';
+import { WEB3FORMS_ACCESS_KEY, WEB3FORMS_ENDPOINT } from './web3forms-config.js';
 
 const pageLoadedAt = Date.now();
 const MIN_FILL_TIME_MS = 3000;            // faster than this = probably a bot
@@ -17,6 +19,7 @@ const MESSAGE_MAX = 1000;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const SUCCESS_MESSAGE = "Thank you! We've received your message and will get back to you soon.";
 const ERROR_MESSAGE = 'Sorry, something went wrong. Please try again later.';
+const EMAIL_TIMEOUT_MS = 10000;           // give up on the email copy after 10 s
 
 const INQUIRY_TYPES = {
   'general': 'General Inquiry',
@@ -30,14 +33,61 @@ const INQUIRY_TYPES = {
    5. SENDING – the ONLY place where messages are sent.
    Saves the message to Firestore ("inquiries" collection).
    firestore.rules checks every message again on Google's side.
+   After a successful save, a copy is emailed to the staff inbox
+   (Web3Forms). If only the email fails, the visitor still sees
+   the thank-you message: the message is already saved.
    ===================================================== */
-export async function submitInquiry(data) {
+export async function submitInquiry(data, { botcheck = '' } = {}) {
   // Load Firebase only when someone actually sends a message.
   // This keeps the page fast, and the rest of the page still works
   // even if Google's CDN is blocked.
   const { db, collection, addDoc, serverTimestamp } = await import('./firebase.js');
   await addDoc(collection(db, 'inquiries'), { ...data, createdAt: serverTimestamp() });
+
+  try {
+    await sendEmailCopy(data, botcheck);
+  } catch (error) {
+    // Developers only (browser console); the visitor is not told
+    console.error('Contact form: saved, but the email copy could not be sent.', error);
+  }
   return { sent: true };
+}
+
+// Email copy through Web3Forms (key and address: js/web3forms-config.js).
+// Readable labels instead of the internal codes; "email" becomes the reply-to
+// address, so replying goes straight to the customer.
+async function sendEmailCopy(data, botcheck) {
+  const inquiryType = INQUIRY_TYPES[data.inquiryType] || data.inquiryType;
+  const outlet = outlets.find((item) => item.id === data.outlet);
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), EMAIL_TIMEOUT_MS);
+
+  try {
+    const response = await fetch(WEB3FORMS_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        access_key: WEB3FORMS_ACCESS_KEY,
+        subject: `New website enquiry: ${inquiryType} from ${data.name}`,
+        from_name: 'BB.Q Chicken East Malaysia Website',
+        name: data.name,
+        email: data.email,
+        phone: data.phone || 'Not given',
+        inquiry_type: inquiryType,
+        outlet: outlet ? outlet.name : 'Not given',
+        message: data.message,
+        botcheck, // Web3Forms' own spam check: must stay empty
+      }),
+      signal: controller.signal,
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok || result.success !== true) {
+      throw new Error(`Web3Forms answered ${response.status}: ${result.message || 'no details'}`);
+    }
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 
@@ -250,7 +300,7 @@ function setUpContactForm(form) {
     submitButton.textContent = 'Sending…';
 
     try {
-      await submitInquiry(collectData());
+      await submitInquiry(collectData(), { botcheck: honeypot.value });
       setStatus(SUCCESS_MESSAGE, 'success');
       form.reset();
       changed.clear();
