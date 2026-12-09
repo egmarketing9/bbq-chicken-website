@@ -44,7 +44,7 @@ Use **WebP** or a well-compressed **JPG** (quality about 75–80). A free tool s
 |---|---|---|---|
 | Hero (homepage) | `images/hero/hero-feast-1774.jpg` + `hero-feast-960.jpg` (see MAINTENANCE.md → 4h) | 2:1, large copy up to 1920 px wide | under ~400 KB |
 | Page banners | `images/banners/<page>.jpg`, e.g. `about.jpg` | 1920 px wide | under ~400 KB |
-| Menu cards | `images/menu/<item id>.jpg`, e.g. `golden-olive-chicken.jpg` | about 800×600 (4:3) | under ~200 KB |
+| Menu cards | `images/menu/<item id>.jpg`, e.g. `soy-garlic-chicken.jpg` | about 800×600 (4:3) | under ~200 KB |
 | Promotions | `images/promotions/<promotion id>.jpg` | about 800×600 (4:3) | under ~200 KB |
 | About gallery | `images/about/about-1.jpg` … `about-6.jpg` | about 800×600 (4:3) | under ~200 KB |
 | Sharing image | `images/og-image.jpg` | exactly 1200×630 | under ~300 KB |
@@ -52,11 +52,11 @@ Use **WebP** or a well-compressed **JPG** (quality about 75–80). A free tool s
 Keep these exact file names (lowercase, dashes, no spaces). If you use WebP, write `.webp` instead of `.jpg` in the path.
 
 **How to switch a photo on:**
-- **Menu / promotions:** add the photo file to the folder, then in `public/data/menu-data.js` (or `promotions-data.js`) change `image: ''` to the path, e.g. `image: 'images/menu/golden-olive-chicken.jpg'`. Each menu item already notes its planned path.
-- **About gallery:** in `public/about.html`, remove the comment markers around that photo's `<img>` line (see the note above the gallery).
+- **Menu / promotions:** add the photo file to the folder, then in `public/data/menu-data.js` (or `promotions-data.js`) change `image: ''` to the path, e.g. `image: 'images/menu/grilled-wings.jpg'`. Each menu item without a photo already notes its planned path.
+- **About gallery:** in `public/about.html`, remove the comment markers around that photo's `<img>` line (see the note above the gallery), then delete ` hidden` from the gallery's `<section>` line to show it.
 - **Hero / page banners:** see MAINTENANCE.md → **4h. Banner photos** (one line to switch on in `public/css/style.css`).
 
-**Replacing a photo later:** give the new file a new name (e.g. `golden-olive-chicken-2.jpg`) and update the path. Visitors' browsers keep photos for 7 days, so a replacement with the same name may not show straight away.
+**Replacing a photo later:** give the new file a new name (e.g. `soy-garlic-chicken-2.jpg`) and update the path. Visitors' browsers keep photos for 7 days, so a replacement with the same name may not show straight away.
 
 ## Before launch checklist
 - [ ] Remove the `X-Robots-Tag: noindex, nofollow` header from `firebase.json`
@@ -71,4 +71,6 @@ Keep these exact file names (lowercase, dashes, no spaces). If you use WebP, wri
 - [x] Favicon: done with a temporary crop of the chicken icon (`public/images/logo/favicon-32.png`, `favicon-192.png`, `apple-touch-icon.png`) – replace it with an official icon file if the company provides one
 - [ ] Ask the company for transparent PNG/SVG, white and horizontal logo versions
 - [ ] Ask the designer for a square (1:1) phone version of the hero banner
+- [ ] Replace "Details coming soon." on the Combos and Family Packs once their contents are confirmed
+- [ ] Add real restaurant photos to the About gallery and show it again
 - [ ] Consider self-hosting Google Fonts (faster first display; Google Fonts could then be removed from the CSP and the privacy policy)

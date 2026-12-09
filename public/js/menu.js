@@ -11,7 +11,7 @@
                                     (announces results to screen readers)
 
    LINKS TO A CATEGORY
-   menu.html#grilled-chicken opens with that filter selected.
+   menu.html#rice-sets opens with that filter selected.
 
    HOMEPAGE BEST SELLERS
      <div data-best-sellers></div>
@@ -58,7 +58,7 @@ function getCategoryLabel(categoryId) {
   return categories.find((category) => category.id === categoryId)?.label ?? categoryId;
 }
 
-// Category from the address bar (e.g. #grilled-chicken), or "all" if unknown
+// Category from the address bar (e.g. #rice-sets), or "all" if unknown
 function getCategoryFromHash() {
   const id = decodeURIComponent(window.location.hash.slice(1));
   return categories.some((category) => category.id === id) ? id : ALL;
@@ -68,8 +68,10 @@ function getCategoryFromHash() {
 /* ---------- Building the HTML ---------- */
 
 // Options: showBadge (default true) shows the "Best Seller" label;
-// linkHref adds a "View Menu →" link to that address (used on the homepage)
-export function createMenuCard(item, { showBadge = true, linkHref = '' } = {}) {
+// linkHref adds a "View Menu →" link to that address (used on the homepage);
+// eager (default false) loads the photo straight away instead of lazily
+// (used for the first card on the menu page, which is visible at once)
+export function createMenuCard(item, { showBadge = true, linkHref = '', eager = false } = {}) {
   const card = document.createElement('li');
   card.className = 'card menu-card';
 
@@ -80,7 +82,7 @@ export function createMenuCard(item, { showBadge = true, linkHref = '' } = {}) {
   const label = document.createElement('span');
   label.className = 'img-frame__label';
   label.setAttribute('aria-hidden', 'true');
-  label.textContent = '[PLACEHOLDER: menu photo]';
+  label.textContent = 'Photo coming soon';
   media.append(label);
 
   if (item.image) {
@@ -88,7 +90,7 @@ export function createMenuCard(item, { showBadge = true, linkHref = '' } = {}) {
     img.alt = item.name;
     img.width = 800;
     img.height = 600;
-    img.loading = 'lazy';
+    if (!eager) img.loading = 'lazy';
     img.decoding = 'async';
     img.addEventListener('error', () => media.classList.add('is-missing'), { once: true });
     img.src = item.image;
@@ -117,7 +119,17 @@ export function createMenuCard(item, { showBadge = true, linkHref = '' } = {}) {
   description.className = 'card__text';
   description.textContent = item.description;
 
-  body.append(title, description);
+  body.append(title);
+
+  // Sizes line, e.g. "5 pcs · 9 pcs" (only if the item has sizes)
+  if (item.sizes) {
+    const sizes = document.createElement('p');
+    sizes.className = 'menu-card__sizes';
+    sizes.textContent = item.sizes;
+    body.append(sizes);
+  }
+
+  body.append(description);
 
   if (hasPrice(item.price)) {
     const price = document.createElement('p');
@@ -163,7 +175,8 @@ export function renderMenuItems(container, categoryId = ALL) {
   } else {
     const grid = document.createElement('ul');
     grid.className = 'card-grid';
-    items.forEach((item) => grid.append(createMenuCard(item)));
+    // Only the first card's photo loads straight away; the rest load as you scroll
+    items.forEach((item, index) => grid.append(createMenuCard(item, { eager: index === 0 })));
     container.replaceChildren(grid);
   }
 

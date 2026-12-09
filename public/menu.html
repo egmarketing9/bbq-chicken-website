@@ -7,8 +7,8 @@
   <meta name="description" content="Browse the BB.Q Chicken East Malaysia menu: Korean fried chicken, grilled chicken and more, at our outlets in Miri and Kota Kinabalu.">
 
   <!-- Sharing previews (Facebook, WhatsApp, X/Twitter…) -->
-  <!-- [PLACEHOLDER] images/og-image.jpg (1200×630) is not added yet, and the URLs use the
-       temporary Firebase address. Update both before launch (see README checklist). -->
+  <!-- The sharing URLs use the temporary Firebase address.
+       Update them when the company domain is connected (see README checklist). -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="BB.Q Chicken East Malaysia">
   <meta property="og:title" content="Our Menu | BB.Q Chicken East Malaysia">
@@ -92,7 +92,8 @@
 
     <!-- ========== MENU ==========
          Everything below is built by js/menu.js from data/menu-data.js.
-         Link to a category with menu.html#fried-chicken, #grilled-chicken, #sides or #drinks. -->
+         Link to a category with menu.html#fried-chicken, #grilled, #rice-sets, #combos,
+         #family-packs, #burgers-rice-cups or #sides. -->
     <section class="section section--gray menu-page" aria-labelledby="menu-title">
       <div class="container">
 
@@ -102,9 +103,7 @@
         <!-- Filter buttons (All + one per category) -->
         <div class="menu-filters" role="group" aria-label="Filter menu by category" data-menu-filters></div>
 
-        <p class="menu-note">
-          <span class="to-confirm">[TO CONFIRM: menu items and availability may vary by outlet]</span>
-        </p>
+        <p class="menu-note">Menu items and availability may vary by outlet.</p>
 
         <!-- Menu cards (the outer box fades in on scroll; the inner box is filled by js/menu.js) -->
         <div data-reveal>

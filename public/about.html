@@ -7,8 +7,8 @@
   <meta name="description" content="Learn about BB.Q Chicken, the Korean fried chicken brand, and BB.Q Chicken East Malaysia's outlets in Miri and Kota Kinabalu.">
 
   <!-- Sharing previews (Facebook, WhatsApp, X/Twitter…) -->
-  <!-- [PLACEHOLDER] images/og-image.jpg (1200×630) is not added yet, and the URLs use the
-       temporary Firebase address. Update both before launch (see README checklist). -->
+  <!-- The sharing URLs use the temporary Firebase address.
+       Update them when the company domain is connected (see README checklist). -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="BB.Q Chicken East Malaysia">
   <meta property="og:title" content="About Us | BB.Q Chicken East Malaysia">
@@ -94,9 +94,11 @@
     <section class="section about-story" aria-labelledby="story-title">
       <div class="container welcome__inner">
 
-        <!-- Placeholder until an approved restaurant photo is supplied -->
-        <div class="img-frame welcome__media" aria-hidden="true">
-          <span class="img-frame__label">[PLACEHOLDER: restaurant photo]</span>
+        <!-- Outlet photo (same file as the Our Outlets page). To use a different photo,
+             change the src and alt below. If the file is missing, a grey box shows instead. -->
+        <div class="img-frame welcome__media">
+          <span class="img-frame__label" aria-hidden="true">Photo coming soon</span>
+          <img src="images/outlets/bintang-megamall-miri.jpg" alt="BB.Q Chicken outlet at Bintang Megamall Miri" width="800" height="600" decoding="async">
         </div>
 
         <div class="welcome__text" data-reveal>
@@ -193,11 +195,13 @@
       </div>
     </section>
 
-    <!-- ========== 5. GALLERY ==========
-         Add photos to public/images/about/ as about-1.jpg ... about-6.jpg.
-         If a file is missing, the grey placeholder is shown instead.
+    <!-- ========== 5. GALLERY (HIDDEN until real photos exist) ==========
+         The "hidden" word on the <section> line below hides this whole section.
+         To show it: add photos to public/images/about/ as about-1.jpg ... about-6.jpg,
+         switch each photo on (see the note above the photos), then delete " hidden".
+         If a file is missing, a grey box is shown instead.
          When you add a real photo, replace its alt text with a short description of the photo. -->
-    <section class="section" aria-labelledby="gallery-title">
+    <section class="section" aria-labelledby="gallery-title" hidden>
       <div class="container">
 
         <header class="section__header" data-reveal>
@@ -211,27 +215,27 @@
              See "Adding photos" in README.md for sizes. -->
         <ul class="gallery-grid" data-reveal>
           <li class="img-frame">
-            <span class="img-frame__label" aria-hidden="true">[PLACEHOLDER: restaurant photo]</span>
+            <span class="img-frame__label" aria-hidden="true">Photo coming soon</span>
             <!-- <img src="images/about/about-1.jpg" alt="BB.Q Chicken East Malaysia restaurant photo 1" width="800" height="600" loading="lazy" decoding="async"> -->
           </li>
           <li class="img-frame">
-            <span class="img-frame__label" aria-hidden="true">[PLACEHOLDER: restaurant photo]</span>
+            <span class="img-frame__label" aria-hidden="true">Photo coming soon</span>
             <!-- <img src="images/about/about-2.jpg" alt="BB.Q Chicken East Malaysia restaurant photo 2" width="800" height="600" loading="lazy" decoding="async"> -->
           </li>
           <li class="img-frame">
-            <span class="img-frame__label" aria-hidden="true">[PLACEHOLDER: restaurant photo]</span>
+            <span class="img-frame__label" aria-hidden="true">Photo coming soon</span>
             <!-- <img src="images/about/about-3.jpg" alt="BB.Q Chicken East Malaysia restaurant photo 3" width="800" height="600" loading="lazy" decoding="async"> -->
           </li>
           <li class="img-frame">
-            <span class="img-frame__label" aria-hidden="true">[PLACEHOLDER: restaurant photo]</span>
+            <span class="img-frame__label" aria-hidden="true">Photo coming soon</span>
             <!-- <img src="images/about/about-4.jpg" alt="BB.Q Chicken East Malaysia restaurant photo 4" width="800" height="600" loading="lazy" decoding="async"> -->
           </li>
           <li class="img-frame">
-            <span class="img-frame__label" aria-hidden="true">[PLACEHOLDER: restaurant photo]</span>
+            <span class="img-frame__label" aria-hidden="true">Photo coming soon</span>
             <!-- <img src="images/about/about-5.jpg" alt="BB.Q Chicken East Malaysia restaurant photo 5" width="800" height="600" loading="lazy" decoding="async"> -->
           </li>
           <li class="img-frame">
-            <span class="img-frame__label" aria-hidden="true">[PLACEHOLDER: restaurant photo]</span>
+            <span class="img-frame__label" aria-hidden="true">Photo coming soon</span>
             <!-- <img src="images/about/about-6.jpg" alt="BB.Q Chicken East Malaysia restaurant photo 6" width="800" height="600" loading="lazy" decoding="async"> -->
           </li>
         </ul>

@@ -82,7 +82,7 @@ function createPromotionCard(promo, { dateStyle } = {}) {
   const label = document.createElement('span');
   label.className = 'img-frame__label';
   label.setAttribute('aria-hidden', 'true');
-  label.textContent = '[PLACEHOLDER: promotion photo]';
+  label.textContent = 'Photo coming soon';
   media.append(label);
 
   if (promo.image) {

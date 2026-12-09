@@ -162,16 +162,20 @@ Then fix the problem calmly and publish again.
 This is a real item from the file:
 ```js
   {
-    id: 'golden-olive-chicken',
-    name: 'Golden Olive Chicken',
+    id: 'soy-garlic-chicken',
+    name: 'Soy Garlic Chicken',
     category: 'fried-chicken',
-    description: 'Crispy, golden fried chicken served the classic BB.Q way.',
-    image: '', // no photo yet – add later: 'images/menu/golden-olive-chicken.jpg'
+    sizes: '5 pcs · 9 pcs',
+    description: 'Fried chicken coated in soy garlic sauce.',
+    image: 'images/menu/soy-garlic-chicken.jpg',
     price: null,
     bestSeller: true,
-    bestSellerOrder: 1,
+    bestSellerOrder: 2,
   },
 ```
+
+**Sizes:** `sizes` is the small red line under the name, e.g. `'2 pcs · 4 pcs · 9 pcs'`.
+`sizes: '',` shows no sizes line.
 
 **Edit an item:** change the text between the quotes, e.g. the `description`.
 
@@ -192,7 +196,9 @@ The website shows **RM 12.90**. `price: null` shows no price.
 **Add an item:** copy a whole item (from `{` to `},`), paste it below another item and change every value.
 - `id` must be unique: lowercase, dashes instead of spaces, e.g. `'honey-garlic-chicken'`.
 - `category` must be one of the category ids at the top of the file:
-  `'fried-chicken'`, `'grilled-chicken'`, `'sides'`, `'drinks'`.
+  `'fried-chicken'`, `'grilled'`, `'rice-sets'`, `'combos'`, `'family-packs'`,
+  `'burgers-rice-cups'`, `'sides'`.
+- The category id is also its link, e.g. `menu.html#family-packs` opens the menu on Family Packs.
 - Leave `image: '',` until you have a photo.
 
 **Remove an item:** delete everything from its `{` to its `},` (including the comma).
@@ -205,7 +211,7 @@ A filter button appears automatically. A category with no items shows "Coming so
 
 **Add a photo:** see [Adding photos](README.md#adding-photos). Then change `image: '',` to the path, e.g.
 ```js
-    image: 'images/menu/golden-olive-chicken.jpg',
+    image: 'images/menu/grilled-wings.jpg',
 ```
 
 ### b. Promotions – `public/data/promotions-data.js`
@@ -304,6 +310,10 @@ first box and the new text in the second, then click **Replace All**. Check the 
 See **[Adding photos](README.md#adding-photos)** in the README: sizes, file names and how to switch each photo on.
 Short version: put the file in the right `public/images/…` folder, then change `image: ''` in the data file
 (menu, promotions) or remove the comment markers in the HTML (About gallery).
+The About **Gallery** section is hidden until real photos exist: after switching its photos on, delete the
+word ` hidden` from its `<section …>` line in `public/about.html` (see the note above it).
+The **Our Story** photo on the About page uses the Bintang Megamall Miri outlet photo; change its `src` and `alt`
+in `public/about.html` to use a different one.
 
 **Outlet photos** (the background of the Our Outlets banner, side by side under a dark overlay, and the homepage
 Welcome slideshow; the outlet cards have no photos)
