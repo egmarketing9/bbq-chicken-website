@@ -1914,7 +1914,7 @@ html:not(.js) .nav-menu {
 
 
 /* =====================================================
-   24. PRIVACY PAGE (privacy.html)
+   24. LEGAL PAGES (privacy.html, terms.html)
    Readable column (~800px) for long legal text.
    ===================================================== */
 .legal {
@@ -1963,7 +1963,8 @@ html:not(.js) .nav-menu {
   padding-left: 1.5rem;
 }
 
-.legal-toc a {
+.legal-toc a,
+.legal p a {
   color: var(--color-red);
   text-decoration: underline;
   text-underline-offset: 3px;
